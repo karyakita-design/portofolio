@@ -2,6 +2,7 @@
 
 @theme {
   --font-display: "Antonio", ui-sans-serif, system-ui, sans-serif;
+  --font-script: "Caveat", ui-serif, Georgia, cursive;
   --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
 
   --color-obsidian: #090909;
@@ -18,9 +19,27 @@
     background-color: #090909;
     color: #f4f4f5;
     font-family: var(--font-sans);
-    scroll-padding-top: 5rem;
+    scroll-padding-top: 0;
     scrollbar-color: #3f3f46 #090909;
     scrollbar-width: thin;
+  }
+
+  /* Hybrid Full-Page Scroll on desktop:
+     Hero snaps cleanly as full-viewport slide; lower sections gently snap to top
+     with proximity while allowing smooth normal scroll through taller content. */
+  @media (min-width: 1024px) {
+    html {
+      scroll-snap-type: y proximity;
+    }
+
+    .fullpage-hero {
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+    }
+
+    .fullpage-section {
+      scroll-snap-align: start;
+    }
   }
 
   body {
@@ -50,12 +69,31 @@
   font-family: var(--font-display);
 }
 
+.font-script {
+  font-family: var(--font-script);
+}
+
+.hero-wordmark {
+  background-image: linear-gradient(180deg, #e11d1d 0%, #b91c1c 48%, #4b0808 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
 .crimson-editorial-surface {
   background: linear-gradient(155deg, #640c0c 0%, #3d0707 58%, #210404 100%);
 }
 
-.portrait-stage-backdrop {
-  background: linear-gradient(160deg, #161618 0%, #0e0e10 55%, #090909 100%);
+.editorial-reveal {
+  animation: editorialFadeUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.editorial-reveal-delay-1 {
+  animation: editorialFadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.08s both;
+}
+
+.editorial-reveal-delay-2 {
+  animation: editorialFadeUp 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.16s both;
 }
 
 .modal-panel-in {
@@ -68,6 +106,17 @@
 
 .toast-in {
   animation: toastSlideUp 0.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes editorialFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @keyframes modalScaleIn {

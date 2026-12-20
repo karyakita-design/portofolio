@@ -47,8 +47,19 @@ export interface SkillGroup {
 
 export const PROFILE = {
   fullName: 'Daniel Akmal',
-  roleLine: 'Web & app developer, graphic designer, and agriculture student in Jember, Indonesia.',
-  bio: 'I design and build live websites, analytical interfaces, and student organization portals. Alongside my Agriculture studies at Universitas Jember, I pair visual craft with practical software for local businesses, student groups, and agri-tech ideas.',
+  displayFirst: 'DANIEL',
+  displayLast: 'AKMAL',
+  greeting: "Hello, I'm",
+  topLeftRoles: ['WEB & APP DEVELOPER', 'GRAPHIC DESIGNER'],
+  availabilityText: 'OPEN FOR COLLABORATION',
+  roleHeadline: 'WEB & APP DEVELOPER, GRAPHIC DESIGNER & AGRICULTURE STUDENT',
+  bio: 'I am an active Agriculture student at Universitas Jember with hands-on skills in web development, app building, graphic design, and visual art. Alongside leading campus organizations and committees, I enjoy crafting creative digital solutions with real-world impact—including innovation in agriculture.',
+  sideNote: 'Blending digital craft, visual art, and agricultural insight.',
+  metrics: [
+    { value: '3+', label: 'Live Websites' },
+    { value: '5', label: 'Key Roles & Committees' },
+    { value: '1 Yr', label: 'Work Experience' },
+  ],
   locationShort: 'Jember, East Java',
   locationFull: 'Jember, East Java, Indonesia',
   institution: 'Universitas Jember',

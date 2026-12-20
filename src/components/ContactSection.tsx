@@ -141,8 +141,11 @@ export function ContactSection({
   ];
 
   return (
-    <section id="contact" className="bg-[#090909] py-20 sm:py-24 lg:py-28">
-        <div className="mx-auto grid w-full max-w-7xl grid-cols-1 gap-14 px-5 sm:px-8 lg:grid-cols-12 lg:gap-16 lg:px-12">
+    <section
+      id="contact"
+      className="fullpage-section flex flex-col justify-center bg-[#090909] pt-24 pb-20 lg:min-h-[calc(100svh-4.5rem)] lg:py-24"
+    >
+      <div className="mx-auto grid w-full max-w-7xl grid-cols-1 gap-14 px-5 sm:px-8 lg:grid-cols-12 lg:gap-16 lg:px-14 xl:px-16">
           {/* Left: Direct channels */}
           <div className="lg:col-span-5">
             <h2 className="font-display text-[clamp(2rem,5vw,3rem)] font-bold tracking-tight text-white">
@@ -426,7 +429,7 @@ export function ContactSection({
 export function SiteFooter() {
   return (
     <footer className="border-t border-zinc-900 bg-[#070707]">
-      <div className="mx-auto flex w-full max-w-7xl flex-col items-start justify-between gap-2 px-5 py-6 text-sm text-zinc-400 sm:flex-row sm:items-center sm:px-8 lg:px-12">
+      <div className="mx-auto flex w-full max-w-7xl flex-col items-start justify-between gap-2 px-5 py-6 text-sm text-zinc-400 sm:flex-row sm:items-center sm:px-8 lg:px-14 xl:px-16">
         <p>
           © {new Date().getFullYear()} {PROFILE.fullName}
         </p>

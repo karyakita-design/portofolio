@@ -24,8 +24,11 @@ export function LeadProjectSection({ onSelectProject, onReferenceProject }: Work
   const lead = PROJECTS[0];
 
   return (
-    <section id="work" className="border-b border-zinc-900 bg-[#0D0D0D] py-20 sm:py-24 lg:py-28">
-      <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12">
+    <section
+      id="work"
+      className="fullpage-section flex flex-col justify-center border-b border-zinc-900 bg-[#0D0D0D] pt-24 pb-20 lg:min-h-svh lg:py-24"
+    >
+      <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-14 xl:px-16">
         <div className="flex flex-col justify-between gap-4 border-b border-zinc-800/90 pb-8 md:flex-row md:items-end">
           <div>
             <h2 className="font-display text-[clamp(2rem,5vw,3rem)] font-bold tracking-tight text-white">
@@ -139,9 +142,9 @@ export function SelectedWorkSection({ onSelectProject, onReferenceProject }: Wor
   return (
     <section
       id="more-work"
-      className="border-b border-zinc-900 bg-[#090909] py-20 sm:py-24 lg:py-28"
+      className="fullpage-section flex flex-col justify-center border-b border-zinc-900 bg-[#090909] pt-24 pb-20 lg:min-h-svh lg:py-24"
     >
-      <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12">
+      <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-14 xl:px-16">
         <div className="flex flex-col justify-between gap-6 border-b border-zinc-800/90 pb-8 lg:flex-row lg:items-end">
           <div>
             <h2 className="font-display text-[clamp(2rem,5vw,3rem)] font-bold tracking-tight text-white">
@@ -363,9 +366,9 @@ export function CapabilitiesSection() {
   return (
     <section
       id="capabilities"
-      className="border-b border-zinc-900 bg-[#0D0D0D] py-20 sm:py-24 lg:py-28"
+      className="fullpage-section flex flex-col justify-center border-b border-zinc-900 bg-[#0D0D0D] pt-24 pb-20 lg:min-h-svh lg:py-24"
     >
-      <div className="mx-auto grid w-full max-w-7xl grid-cols-1 gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:px-12">
+      <div className="mx-auto grid w-full max-w-7xl grid-cols-1 gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:px-14 xl:px-16">
         <div className="lg:col-span-4">
           <h2 className="font-display text-[clamp(2rem,5vw,3rem)] font-bold tracking-tight text-white">
             Skills &amp; craft
@@ -452,9 +455,9 @@ export function ExperienceSection() {
   return (
     <section
       id="experience"
-      className="border-b border-zinc-900 bg-[#090909] py-20 sm:py-24 lg:py-28"
+      className="fullpage-section flex flex-col justify-center border-b border-zinc-900 bg-[#090909] pt-24 pb-20 lg:min-h-svh lg:py-24"
     >
-      <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12">
+      <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-14 xl:px-16">
         <div className="max-w-2xl">
           <h2 className="font-display text-[clamp(2rem,5vw,3rem)] font-bold tracking-tight text-white">
             Experience &amp; campus roles
@@ -499,9 +502,9 @@ export function EducationSection() {
   return (
     <section
       id="education"
-      className="border-b border-zinc-900 bg-[#0D0D0D] py-20 sm:py-24 lg:py-28"
+      className="fullpage-section flex flex-col justify-center border-b border-zinc-900 bg-[#0D0D0D] pt-24 pb-20 lg:min-h-svh lg:py-24"
     >
-      <div className="mx-auto grid w-full max-w-7xl grid-cols-1 gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:px-12">
+      <div className="mx-auto grid w-full max-w-7xl grid-cols-1 gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:px-14 xl:px-16">
         <div className="lg:col-span-5">
           <h2 className="font-display text-[clamp(2rem,5vw,3rem)] font-bold tracking-tight text-white">
             Education &amp; agriculture
@@ -551,9 +554,9 @@ export function PrincipleSection({ onStartDraft }: PrincipleSectionProps) {
   return (
     <section
       id="focus"
-      className="crimson-editorial-surface border-b border-zinc-900 py-20 sm:py-24 lg:py-28"
+      className="crimson-editorial-surface border-b border-zinc-900 py-20 sm:py-24 lg:py-24"
     >
-      <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12">
+      <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-14 xl:px-16">
         <div className="max-w-4xl">
           <blockquote className="font-display text-3xl leading-[1.12] font-semibold tracking-tight text-white sm:text-5xl">
             &ldquo;{PROFILE.statement}&rdquo;

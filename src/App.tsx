@@ -14,19 +14,18 @@ import { Navbar } from './components/Navbar';
 import { ProjectDetailModal } from './components/ProjectModals';
 import type { ProjectItem } from './data/portfolioData';
 
-const TRACKED_SECTIONS = [
-  { id: 'top', navId: '' },
-  { id: 'work', navId: 'work' },
-  { id: 'more-work', navId: 'work' },
-  { id: 'capabilities', navId: 'capabilities' },
-  { id: 'experience', navId: 'experience' },
-  { id: 'education', navId: 'education' },
-  { id: 'focus', navId: 'education' },
-  { id: 'contact', navId: 'contact' },
+const FULLPAGE_SLIDES = [
+  { id: 'top', label: 'Hero', navId: '' },
+  { id: 'work', label: 'Featured Work', navId: 'work' },
+  { id: 'more-work', label: 'More Projects', navId: 'work' },
+  { id: 'capabilities', label: 'Skills', navId: 'capabilities' },
+  { id: 'experience', label: 'Experience', navId: 'experience' },
+  { id: 'education', label: 'Education', navId: 'experience' },
+  { id: 'contact', label: 'Contact', navId: 'contact' },
 ] as const;
 
 export default function App() {
-  const [activeNav, setActiveNav] = useState<string>('');
+  const [activeSlide, setActiveSlide] = useState<string>('top');
   const [activeProject, setActiveProject] = useState<ProjectItem | null>(null);
   const [referencedProject, setReferencedProject] = useState<ProjectItem | null>(null);
   const [toast, setToast] = useState<string | null>(null);
@@ -47,17 +46,14 @@ export default function App() {
         const visible = entries
           .filter((entry) => entry.isIntersecting)
           .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        const topId = visible[0]?.target.id;
-        if (!topId) return;
-        const match = TRACKED_SECTIONS.find((section) => section.id === topId);
-        if (match) {
-          setActiveNav(match.navId);
+        if (visible[0]?.target.id) {
+          setActiveSlide(visible[0].target.id);
         }
       },
-      { rootMargin: '-25% 0px -55% 0px', threshold: [0.1, 0.35, 0.6] }
+      { rootMargin: '-22% 0px -50% 0px', threshold: [0.1, 0.35, 0.6] }
     );
 
-    TRACKED_SECTIONS.forEach(({ id }) => {
+    FULLPAGE_SLIDES.forEach(({ id }) => {
       const element = document.getElementById(id);
       if (element) observer.observe(element);
     });
@@ -81,14 +77,16 @@ export default function App() {
     [handleNavigate, showToast]
   );
 
+  const activeNav = FULLPAGE_SLIDES.find((slide) => slide.id === activeSlide)?.navId ?? '';
+
   return (
     <div className="min-h-screen bg-[#090909] text-[#F4F4F5]">
       <Navbar activeSection={activeNav} onNavigate={handleNavigate} />
 
       <main>
         <HeroSection
-          onViewWork={() => handleNavigate('work')}
-          onContact={() => handleNavigate('inquiry-form')}
+          onViewProjects={() => handleNavigate('work')}
+          onContact={() => handleNavigate('contact')}
         />
         <LeadProjectSection
           onSelectProject={setActiveProject}
@@ -110,6 +108,34 @@ export default function App() {
       </main>
 
       <SiteFooter />
+
+      {/* Minimal full-page slide indicator (desktop only) */}
+      <nav
+        aria-label="Page sections"
+        className="fixed top-1/2 right-4 z-30 hidden -translate-y-1/2 flex-col items-center gap-3 lg:flex"
+      >
+        {FULLPAGE_SLIDES.map((slide) => {
+          const isCurrent = activeSlide === slide.id;
+          return (
+            <button
+              key={slide.id}
+              type="button"
+              onClick={() => handleNavigate(slide.id)}
+              aria-label={`Jump to ${slide.label}`}
+              aria-current={isCurrent ? 'step' : undefined}
+              className="group flex h-5 w-5 cursor-pointer items-center justify-center"
+            >
+              <span
+                className={`block rounded-full transition-all duration-200 ${
+                  isCurrent
+                    ? 'h-5 w-1.5 bg-[#DC2626]'
+                    : 'h-1.5 w-1.5 bg-zinc-600 group-hover:bg-zinc-300'
+                }`}
+              />
+            </button>
+          );
+        })}
+      </nav>
 
       <ProjectDetailModal
         project={activeProject}
