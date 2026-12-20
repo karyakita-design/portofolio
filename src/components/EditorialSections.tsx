@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ExternalLink } from 'lucide-react';
+import { ExternalLink, Quote } from 'lucide-react';
 import {
   EDUCATION,
   EXPERIENCES,
@@ -525,31 +525,42 @@ export function ExperienceAndFocusSection({ onStartDraft }: ExperienceAndFocusPr
           </ol>
         </div>
 
-        {/* Right: Matte Crimson Working Principle & Focus Panel */}
+        {/* Right: Strong Crimson Quote, Script Signature & Focus Panel */}
         <aside
           id="focus"
-          className="crimson-editorial-surface flex flex-col justify-between px-6 py-12 sm:px-8 lg:col-span-4 lg:px-10 lg:py-10 xl:px-12"
+          className="crimson-editorial-surface relative flex flex-col justify-between overflow-hidden px-6 py-10 sm:px-8 lg:col-span-4 lg:px-10 lg:py-10 xl:px-12"
         >
-          <div className="my-auto">
-            <blockquote className="font-display text-2xl leading-[1.15] font-semibold tracking-tight text-white sm:text-3xl">
+          <div className="pt-2">
+            <Quote className="h-9 w-9 text-[#FCA5A5]/80" aria-hidden="true" />
+            <blockquote className="mt-6 text-xl font-medium leading-snug text-white sm:text-2xl">
               &ldquo;{PROFILE.statement}&rdquo;
             </blockquote>
-            <p className="mt-4 text-sm font-medium text-red-100/90">— {PROFILE.fullName}</p>
+
+            <p className="font-script mt-7 text-4xl font-semibold text-white sm:text-[42px]">
+              {PROFILE.signature}
+            </p>
           </div>
 
-          <div className="mt-8 border-t border-white/20 pt-6">
-            <h3 className="text-xs font-semibold text-red-100">Current focus areas</h3>
-            <p className="mt-2 text-xs leading-relaxed text-white/90 sm:text-sm">
+          <div className="mt-10 border-t border-white/20 pt-6">
+            <h3 className="text-[11px] font-semibold tracking-[0.12em] text-red-100 uppercase">
+              Focus &amp; Interests
+            </h3>
+            <p className="mt-3 text-xs leading-relaxed text-red-50/90 sm:text-sm">
               {FOCUS_AREAS.join(' · ')}
             </p>
-            <p className="mt-4 text-xs leading-relaxed text-red-100/85">{PROFILE.commissionNote}</p>
-            <button
-              type="button"
-              onClick={onStartDraft}
-              className="mt-5 inline-flex min-h-[40px] cursor-pointer items-center justify-center rounded-sm bg-white px-4 py-2 text-xs font-semibold text-[#18181B] transition-colors hover:bg-zinc-200"
-            >
-              Draft a project message
-            </button>
+
+            <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
+              <p className="text-[11px] font-semibold leading-snug tracking-[0.08em] text-white uppercase">
+                {PROFILE.quoteCallout}
+              </p>
+              <button
+                type="button"
+                onClick={onStartDraft}
+                className="inline-flex min-h-[38px] cursor-pointer items-center justify-center rounded-sm bg-white px-4 py-2 text-xs font-semibold text-[#18181B] transition-colors hover:bg-zinc-200"
+              >
+                Draft a message
+              </button>
+            </div>
           </div>
         </aside>
       </div>

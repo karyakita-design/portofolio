@@ -74,7 +74,9 @@
 }
 
 .crimson-editorial-surface {
-  background: linear-gradient(155deg, #640c0c 0%, #3d0707 58%, #210404 100%);
+  background-image:
+    linear-gradient(135deg, rgba(220, 38, 38, 0.16) 0%, transparent 45%, rgba(0, 0, 0, 0.45) 100%),
+    linear-gradient(160deg, #991111 0%, #630909 55%, #3b0404 100%);
 }
 
 .editorial-reveal {

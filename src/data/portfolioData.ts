@@ -50,6 +50,7 @@ export const PROFILE = {
   displayFirst: 'DANIEL',
   displayLast: 'AKMAL',
   greeting: "Hello, I'm",
+  signature: 'Daniel',
   topLeftRoles: ['WEB & APP DEVELOPER', 'GRAPHIC DESIGNER'],
   availabilityText: 'OPEN FOR COLLABORATION',
   roleHeadline: 'WEB & APP DEVELOPER, GRAPHIC DESIGNER & AGRICULTURE STUDENT',
@@ -74,7 +75,8 @@ export const PROFILE = {
   instagramHandle: '@Da_nakm',
   instagramUrl: 'https://www.instagram.com/da_nakm',
   statement:
-    'Useful digital work connects clear structure, honest visual craft, and practical value for the people who rely on it.',
+    'Great digital work connects clear function, honest visual craft, and real value for the communities it serves.',
+  quoteCallout: "LET'S CREATE SOMETHING IMPACTFUL TOGETHER.",
   commissionNote:
     'Websites, web applications, graphic design, and digital tools for agriculture or student organizations.',
 } as const;
