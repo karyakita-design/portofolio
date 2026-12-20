@@ -35,8 +35,8 @@ export function LeadProjectSection({ onSelectProject, onReferenceProject }: Work
               Featured work
             </h2>
             <p className="mt-1.5 max-w-xl text-sm text-zinc-400">
-              Three live websites built and deployed across web design, market analytics, and campus
-              administration.
+              {PROJECTS.length} live websites and web applications built across web design,
+              agri-tech, AI workspaces, analytics, and campus portals.
             </p>
           </div>
           <p className="text-xs text-zinc-400 [overflow-wrap:anywhere]">
@@ -52,7 +52,7 @@ export function LeadProjectSection({ onSelectProject, onReferenceProject }: Work
               className="group block w-full cursor-pointer overflow-hidden border border-zinc-800 bg-[#121214] text-left transition-colors hover:border-zinc-600"
               aria-label={`Inspect ${lead.title} project details`}
             >
-              <ProjectPreview theme={lead.visualTheme} aspect="wide" />
+              <ProjectPreview project={lead} mode="card" />
             </button>
           </div>
 
@@ -117,26 +117,23 @@ export function LeadProjectSection({ onSelectProject, onReferenceProject }: Work
 
 const CATEGORY_FILTERS: Array<'All' | ProjectCategory> = [
   'All',
-  'Web Studio',
+  'Web App',
+  'Agri-Tech',
+  'AI & 3D',
   'Analytics',
   'Portal',
+  'Web Studio',
 ];
 
 /**
- * Slide 3: Side-by-side showcase for remaining projects + Visual / By name toggle inside one full-page viewport.
+ * Slide 3: Clean index directory of remaining live projects (previews open inside Details modal).
  */
 export function SelectedWorkSection({ onSelectProject, onReferenceProject }: WorkSectionProps) {
-  const [viewMode, setViewMode] = useState<'visual' | 'name'>('visual');
   const [category, setCategory] = useState<'All' | ProjectCategory>('All');
 
-  const visualProjects =
+  const listedProjects =
     category === 'All'
       ? PROJECTS.slice(1)
-      : PROJECTS.filter((project) => project.category === category);
-
-  const indexProjects =
-    category === 'All'
-      ? PROJECTS
       : PROJECTS.filter((project) => project.category === category);
 
   return (
@@ -151,189 +148,88 @@ export function SelectedWorkSection({ onSelectProject, onReferenceProject }: Wor
               More live projects
             </h2>
             <p className="mt-1.5 max-w-xl text-sm text-zinc-400">
-              Browse visually or switch to the compact index to scan every shipped website by name.
+              Select Details on any project below to inspect its live interface preview and scope.
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3">
-            <div
-              role="group"
-              aria-label="Browse projects display mode"
-              className="inline-flex rounded-sm border border-zinc-800 bg-[#111111] p-0.5"
-            >
+          <div
+            role="tablist"
+            aria-label="Filter projects by category"
+            className="flex flex-wrap gap-1.5"
+          >
+            {CATEGORY_FILTERS.map((item) => (
               <button
+                key={item}
                 type="button"
-                aria-pressed={viewMode === 'visual'}
-                onClick={() => setViewMode('visual')}
-                className={`min-h-[34px] cursor-pointer rounded-sm px-3 py-1 text-xs font-medium transition-colors ${
-                  viewMode === 'visual'
-                    ? 'bg-[#DC2626] text-white'
-                    : 'text-zinc-300 hover:text-white'
+                role="tab"
+                aria-selected={category === item}
+                onClick={() => setCategory(item)}
+                className={`min-h-[34px] cursor-pointer rounded-sm border px-2.5 py-1 text-xs font-medium transition-colors ${
+                  category === item
+                    ? 'border-[#DC2626] bg-[#DC2626] text-white'
+                    : 'border-zinc-800 bg-transparent text-zinc-400 hover:border-zinc-600 hover:text-zinc-200'
                 }`}
               >
-                Visual
+                {item}
               </button>
-              <button
-                type="button"
-                aria-pressed={viewMode === 'name'}
-                onClick={() => setViewMode('name')}
-                className={`min-h-[34px] cursor-pointer rounded-sm px-3 py-1 text-xs font-medium transition-colors ${
-                  viewMode === 'name'
-                    ? 'bg-[#DC2626] text-white'
-                    : 'text-zinc-300 hover:text-white'
-                }`}
-              >
-                By name ({PROJECTS.length})
-              </button>
-            </div>
-
-            <div
-              role="tablist"
-              aria-label="Filter projects by category"
-              className="flex flex-wrap gap-1.5"
-            >
-              {CATEGORY_FILTERS.map((item) => (
-                <button
-                  key={item}
-                  type="button"
-                  role="tab"
-                  aria-selected={category === item}
-                  onClick={() => setCategory(item)}
-                  className={`min-h-[34px] cursor-pointer rounded-sm border px-2.5 py-1 text-xs font-medium transition-colors ${
-                    category === item
-                      ? 'border-zinc-500 bg-zinc-900 text-white'
-                      : 'border-zinc-800 bg-transparent text-zinc-400 hover:border-zinc-700 hover:text-zinc-200'
-                  }`}
-                >
-                  {item}
-                </button>
-              ))}
-            </div>
+            ))}
           </div>
         </div>
 
-        {viewMode === 'visual' ? (
-          <div
-            className={`mt-7 grid grid-cols-1 gap-7 ${
-              visualProjects.length > 1 ? 'lg:grid-cols-12' : 'lg:grid-cols-12'
-            }`}
-          >
-            {visualProjects.map((project, idx) => (
-              <article
-                key={project.id}
-                className={`flex flex-col ${
-                  visualProjects.length === 1
-                    ? 'lg:col-span-8'
-                    : idx === 0
-                      ? 'lg:col-span-6'
-                      : 'lg:col-span-6'
-                }`}
-              >
+        <div className="mt-2 divide-y divide-zinc-800/90 border-b border-zinc-800/90">
+          {listedProjects.map((project) => (
+            <article
+              key={project.id}
+              className="grid grid-cols-1 items-center gap-3 py-3.5 lg:grid-cols-12 lg:gap-4"
+            >
+              <div className="min-w-0 lg:col-span-4">
                 <button
                   type="button"
                   onClick={() => onSelectProject(project)}
-                  className="block w-full cursor-pointer overflow-hidden border border-zinc-800 text-left transition-colors hover:border-zinc-600"
-                  aria-label={`Inspect ${project.title} project details`}
+                  className="font-display cursor-pointer text-left text-xl leading-tight font-bold text-white transition-colors hover:text-[#EF4444] sm:text-2xl"
                 >
-                  <ProjectPreview theme={project.visualTheme} aspect="wide" />
+                  {project.title}
                 </button>
-
-                <div className="mt-4 flex flex-1 flex-col justify-between">
-                  <div>
-                    <div className="flex flex-wrap items-baseline justify-between gap-2">
-                      <h3 className="font-display text-2xl font-bold tracking-tight text-white">
-                        {project.title}
-                      </h3>
-                      <span className="text-xs font-medium text-[#EF4444]">
-                        {project.category} · {project.role}
-                      </span>
-                    </div>
-                    <p className="mt-1 text-xs leading-relaxed text-zinc-300 sm:text-sm">
-                      {project.summary}
-                    </p>
-                  </div>
-
-                  <div className="mt-4 flex flex-wrap items-center gap-4">
-                    <a
-                      href={project.liveUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex min-h-[38px] items-center gap-1.5 rounded-sm border border-zinc-700 bg-[#141414] px-3.5 py-1.5 text-xs font-medium text-white transition-colors hover:border-[#DC2626] hover:bg-[#DC2626]"
-                    >
-                      <span>Visit live site</span>
-                      <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-                    </a>
-
-                    <button
-                      type="button"
-                      onClick={() => onSelectProject(project)}
-                      className="inline-flex min-h-[38px] cursor-pointer items-center text-xs font-medium text-zinc-200 underline decoration-zinc-600 underline-offset-4 transition-colors hover:text-white hover:decoration-[#DC2626]"
-                    >
-                      Details
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={() => onReferenceProject(project)}
-                      className="inline-flex min-h-[38px] cursor-pointer items-center text-xs text-zinc-400 transition-colors hover:text-white"
-                    >
-                      Reference in draft
-                    </button>
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
-        ) : (
-          <div className="mt-6 divide-y divide-zinc-800/90 border-b border-zinc-800/90">
-            {indexProjects.map((project) => (
-              <div
-                key={project.id}
-                className="grid grid-cols-1 items-center gap-4 py-5 lg:grid-cols-12"
-              >
-                <div className="lg:col-span-4">
-                  <h3 className="font-display text-2xl font-bold text-white">{project.title}</h3>
-                  <p className="mt-0.5 text-xs text-zinc-400">{project.subtitle}</p>
-                </div>
-
-                <div className="lg:col-span-3">
-                  <p className="text-sm font-medium text-zinc-200">{project.role}</p>
-                  <p className="mt-0.5 text-xs text-zinc-400">{project.category}</p>
-                </div>
-
-                <div className="lg:col-span-2">
-                  <p className="truncate text-xs text-zinc-400">{project.domain}</p>
-                </div>
-
-                <div className="flex flex-wrap items-center gap-3 lg:col-span-3 lg:justify-end">
-                  <button
-                    type="button"
-                    onClick={() => onSelectProject(project)}
-                    className="inline-flex min-h-[38px] cursor-pointer items-center rounded-sm border border-zinc-700 px-3 py-1.5 text-xs font-medium text-zinc-200 transition-colors hover:border-zinc-500 hover:text-white"
-                  >
-                    Details
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => onReferenceProject(project)}
-                    className="inline-flex min-h-[38px] cursor-pointer items-center text-xs text-zinc-300 underline decoration-zinc-600 underline-offset-4 transition-colors hover:text-white"
-                  >
-                    Draft
-                  </button>
-                  <a
-                    href={project.liveUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex min-h-[38px] items-center gap-1.5 rounded-sm bg-[#DC2626] px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-[#B91C1C]"
-                  >
-                    <span>Live</span>
-                    <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-                  </a>
-                </div>
+                <p className="mt-0.5 truncate text-xs text-zinc-400">{project.subtitle}</p>
               </div>
-            ))}
-          </div>
-        )}
+
+              <div className="min-w-0 lg:col-span-3">
+                <p className="truncate text-xs font-medium text-[#EF4444]">{project.category}</p>
+                <p className="mt-0.5 truncate text-xs text-zinc-300">{project.role}</p>
+              </div>
+
+              <div className="min-w-0 lg:col-span-2">
+                <p className="truncate text-xs text-zinc-400">{project.domain}</p>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2.5 lg:col-span-3 lg:justify-end">
+                <button
+                  type="button"
+                  onClick={() => onSelectProject(project)}
+                  className="inline-flex min-h-[34px] cursor-pointer items-center rounded-sm border border-zinc-700 bg-[#121214] px-3 py-1 text-xs font-medium text-zinc-100 transition-colors hover:border-[#DC2626] hover:text-white"
+                >
+                  Details &amp; preview
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onReferenceProject(project)}
+                  className="inline-flex min-h-[34px] cursor-pointer items-center px-1 text-xs text-zinc-300 underline decoration-zinc-600 underline-offset-4 transition-colors hover:text-white"
+                >
+                  Draft
+                </button>
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-[34px] items-center gap-1.5 rounded-sm bg-[#DC2626] px-3 py-1 text-xs font-medium text-white transition-colors hover:bg-[#B91C1C]"
+                >
+                  <span>Live</span>
+                  <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
       </div>
     </section>
   );

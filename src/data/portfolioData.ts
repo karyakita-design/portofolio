@@ -1,4 +1,10 @@
-export type ProjectCategory = 'Web Studio' | 'Analytics' | 'Portal';
+export type ProjectCategory =
+  | 'Web Studio'
+  | 'Portal'
+  | 'Web App'
+  | 'AI & 3D'
+  | 'Agri-Tech'
+  | 'Analytics';
 
 export type InquiryTopic =
   | 'Website Development'
@@ -16,11 +22,12 @@ export interface ProjectItem {
   role: string;
   domain: string;
   liveUrl: string;
+  previewUrl: string;
+  previewAlt: string;
   summary: string;
   overview: string;
   highlights: string[];
   inquiryTopic: InquiryTopic;
-  visualTheme: 'karyakita' | 'cmtaquant' | 'hmikomperta';
 }
 
 export interface EducationItem {
@@ -57,7 +64,7 @@ export const PROFILE = {
   bio: 'I am an active Agriculture student at Universitas Jember with hands-on skills in web development, app building, graphic design, and visual art. Alongside leading campus organizations and committees, I enjoy crafting creative digital solutions with real-world impact—including innovation in agriculture.',
   sideNote: 'Blending digital craft, visual art, and agricultural insight.',
   metrics: [
-    { value: '3+', label: 'Live Websites' },
+    { value: '7+', label: 'Live Websites & Apps' },
     { value: '5', label: 'Key Roles & Committees' },
     { value: '1 Yr', label: 'Work Experience' },
   ],
@@ -91,38 +98,18 @@ export const PROJECTS: ProjectItem[] = [
     role: 'Web Developer & Visual Designer',
     domain: 'karyakita.keismartfarm.my.id',
     liveUrl: 'https://karyakita.keismartfarm.my.id/',
+    previewUrl: '/assets/projects/karyakita.jpg',
+    previewAlt: 'KaryaKita website design catalog storefront preview',
     summary:
-      'A Jember-based web design studio and catalog showing ready-to-browse website previews for Indonesian businesses.',
+      'A Jember-based web design studio and catalog with 17+ ready-to-browse website previews across 8 business categories.',
     overview:
-      'KaryaKita brings web development and visual design together in one storefront. Business owners can review ready-made modern website previews before requesting a custom build.',
+      'KaryaKita brings web development and visual design together in one storefront where businesses in Indonesia can explore 17+ modern website designs across 8 categories before commissioning a custom build.',
     highlights: [
-      'Designed and built the KaryaKita website from initial layout to live deployment.',
-      'Organized a free website preview catalog tailored to small and growing businesses in Indonesia.',
-      'Structured responsive layouts so clients can evaluate services and visual direction quickly.',
+      'Designed and built the complete KaryaKita storefront and dashboard from concept to deployment.',
+      'Organized 17+ interactive website previews spanning 8 business categories.',
+      'Structured clear pricing tiers and project onboarding flow for local and growing businesses.',
     ],
     inquiryTopic: 'Website Development',
-    visualTheme: 'karyakita',
-  },
-  {
-    id: 'cmta-quant',
-    title: 'CMTA Quant',
-    subtitle: 'Quantitative Market Analysis Terminal',
-    category: 'Analytics',
-    status: 'Live web app',
-    role: 'Web & App Developer',
-    domain: 'cmtaquant.cure.my.id',
-    liveUrl: 'https://cmtaquant.cure.my.id/',
-    summary:
-      'A real-time cryptocurrency market trend analyzer combining multi-timeframe confluence scoring and walk-forward backtesting.',
-    overview:
-      'CMTA Quant organizes market regime detection, a five-factor trend scoring engine, derivatives context, and walk-forward backtesting inside one focused analytical workspace.',
-    highlights: [
-      'Pairs market regime detection with a five-factor trend scoring engine.',
-      'Combines multi-timeframe confluence readings and derivatives context in one screen.',
-      'Includes a walk-forward backtesting workflow built for rapid data review.',
-    ],
-    inquiryTopic: 'App Development',
-    visualTheme: 'cmtaquant',
   },
   {
     id: 'hmi-komperta-jember',
@@ -133,17 +120,128 @@ export const PROJECTS: ProjectItem[] = [
     role: 'Web Developer',
     domain: 'hmikompertajember.cure.my.id',
     liveUrl: 'https://hmikompertajember.cure.my.id/',
+    previewUrl: '/assets/projects/hmi-komperta.jpg',
+    previewAlt: 'HMI Komisariat Pertanian Jember official portal homepage',
     summary:
-      'Official digital portal for HMI Komisariat Pertanian Jember supporting member access, digital literacy, book lending, and news.',
+      'Official digital portal for HMI Komisariat Pertanian Jember supporting cadre registration, digital literacy, news, and LK-1 programs.',
     overview:
-      'Built to centralize daily chapter operations for the Faculty of Agriculture chapter at Universitas Jember—covering member dashboards, login, new member registration, digital literacy materials, book lending, campus news, and LK-1 program details.',
+      'Built to centralize chapter operations for HMI Komisariat Pertanian at Universitas Jember—bringing together online cadre registration, member/admin dashboards, digital literacy collections, book lending, campus news, and LK-1 information.',
     highlights: [
-      'Built member dashboard, sign-in access, and online registration for incoming members.',
-      'Added a digital literacy hub alongside book lending and chapter news updates.',
-      'Organized dedicated LK-1 program information around student chapter workflows.',
+      'Built online cadre registration alongside member and admin dashboards.',
+      'Added a digital literacy library, book lending workflow, and chapter news hub.',
+      'Organized dedicated LK-1 program details tailored to student chapter workflows.',
     ],
     inquiryTopic: 'Website Development',
-    visualTheme: 'hmikomperta',
+  },
+  {
+    id: 'private-share',
+    title: 'Private Share',
+    subtitle: 'Temporary Private File Sharing',
+    category: 'Web App',
+    status: 'Live web app',
+    role: 'Web & App Developer',
+    domain: 'private-share.cure.my.id',
+    liveUrl: 'https://private-share.cure.my.id/',
+    previewUrl: '/assets/projects/private-share.jpg',
+    previewAlt: 'Private Share temporary room file sharing interface with QR code and drag-and-drop upload',
+    summary:
+      'Fast private room file transfer with 6-character room codes, QR pairing, 500 MB room storage, and automatic expiration.',
+    overview:
+      'Private Share lets users transfer photos, videos, and documents between devices without account friction—pairing devices via a 6-character room code or QR code with drag-and-drop multi-file uploads and automatic room expiry.',
+    highlights: [
+      'Instant private rooms paired by 6-character code, shareable link, or QR code.',
+      'Supports drag-and-drop multi-file transfers up to 500 MB per room.',
+      'Automatic room cleanup timer and one-click manual room deletion for privacy.',
+    ],
+    inquiryTopic: 'App Development',
+  },
+  {
+    id: 'virtual-office',
+    title: 'Virtual Office — AI Workforce Ecosystem',
+    subtitle: '3D Interactive AI Workspace',
+    category: 'AI & 3D',
+    status: 'Live web app',
+    role: 'Web & App Developer',
+    domain: 'web-danakm564.vercel.app/office',
+    liveUrl: 'https://web-danakm564.vercel.app/office',
+    previewUrl: '/assets/projects/virtual-office.jpg',
+    previewAlt: 'Virtual Office 3D AI Workforce Ecosystem workspace view',
+    summary:
+      'Interactive 3D virtual office (Kantor 3D) to monitor live AI employee activity, room states, tasks, and business operations.',
+    overview:
+      'Virtual Office visualizes an AI workforce inside a live 3D floor plan where users can inspect active tasks, lounge/working desk states, fullscreen office view, and toggle a lightweight 2D mode alongside task and business management panels.',
+    highlights: [
+      'Real-time 3D virtual office scene displaying AI employees across desks and lounge zones.',
+      'Includes fullscreen mode and a lightweight 2D fallback for lower-powered devices.',
+      'Integrated navigation for tasks, AI staff directories, and business settings.',
+    ],
+    inquiryTopic: 'App Development',
+  },
+  {
+    id: 'myself',
+    title: 'myself — Better Plan. Happier Me.',
+    subtitle: 'Personal Planning & Focus Workspace',
+    category: 'Web App',
+    status: 'Live web app',
+    role: 'Web & App Developer',
+    domain: 'mylife-eosin-kappa.vercel.app',
+    liveUrl: 'https://mylife-eosin-kappa.vercel.app/',
+    previewUrl: '/assets/projects/myself.png',
+    previewAlt: 'myself personal planning dashboard with daily progress bar, journal, focus timer, and monthly calendar',
+    summary:
+      'Personal productivity dashboard combining daily target progress, focus timer, personal journal, priority tasks, and monthly calendar.',
+    overview:
+      'myself brings daily planning and reflection into a calm dark workspace—featuring daily target progress tracking, priority task management, personal journaling, a built-in focus countdown timer, weekly balance metrics, and an interactive monthly calendar.',
+    highlights: [
+      'Daily target progress tracker paired with priority tasks and quick-add controls.',
+      'Built-in personal journal and live focus timer anchored directly in the workspace.',
+      'Weekly completion summary and interactive monthly calendar with daily agenda.',
+    ],
+    inquiryTopic: 'App Development',
+  },
+  {
+    id: 'keismartfarm',
+    title: 'KeiSmartFarm',
+    subtitle: 'Smart Agriculture IoT Dashboard',
+    category: 'Agri-Tech',
+    status: 'Live web app',
+    role: 'Agri-Tech & Web Developer',
+    domain: 'smartfarm-sable-six.vercel.app',
+    liveUrl: 'https://smartfarm-sable-six.vercel.app/',
+    previewUrl: '/assets/projects/smartfarm.jpg',
+    previewAlt: 'KeiSmartFarm smart agriculture IoT dashboard sign-in and platform overview',
+    summary:
+      'Smart agriculture IoT dashboard for soil sensor monitoring, safe irrigation control, HST crop calendars, weather analysis, and Kei AI.',
+    overview:
+      'KeiSmartFarm connects field agriculture with modern web software—providing authenticated growers with soil sensor monitoring, safe irrigation controls, days-after-planting (HST) crop schedules, weather analysis, and the Kei AI agronomy assistant.',
+    highlights: [
+      'Real-time soil sensor monitoring paired with controlled irrigation workflows.',
+      'Crop HST planting calendar and localized weather insights for seasonal planning.',
+      'Authenticated access with Google/GitHub sign-in and the Kei AI agronomy assistant.',
+    ],
+    inquiryTopic: 'Agri-Tech Collaboration',
+  },
+  {
+    id: 'cmta-quant',
+    title: 'CMTA Quant',
+    subtitle: 'Quantitative Market Analysis Terminal',
+    category: 'Analytics',
+    status: 'Live web app',
+    role: 'Web & App Developer',
+    domain: 'cmtaquant.cure.my.id',
+    liveUrl: 'https://cmtaquant.cure.my.id/',
+    previewUrl: '/assets/projects/cmta-quant.jpg',
+    previewAlt: 'CMTA Quant real-time crypto market scanner, regime distribution, and analysis terminal',
+    summary:
+      'Real-time quantitative cryptocurrency scanner & terminal with BTC/ETH macro anchors, market breadth, sector rotation, AI analysis, and backtesting.',
+    overview:
+      'CMTA Quant organizes live Spot, USD-M, and Coin-M futures scanning alongside trend distribution, market breadth, crypto sector rotation, multi-timeframe conviction scoring, 5-stage AI analysis, and walk-forward backtesting inside one terminal.',
+    highlights: [
+      'Live multi-market scanner with BTC/ETH macro anchors, trend breadth, and sector rotation.',
+      'Non-AI conviction engine paired with 5-stage AI analysis and order-flow context.',
+      'Walk-forward backtesting and multi-timeframe chart tools in a single workspace.',
+    ],
+    inquiryTopic: 'App Development',
   },
 ];
 

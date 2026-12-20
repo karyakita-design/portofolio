@@ -91,7 +91,7 @@ export function ProjectDetailModal({
         </div>
 
         <div className="border-b border-zinc-800 bg-[#0A0A0A]">
-          <ProjectPreview theme={project.visualTheme} aspect="wide" />
+          <ProjectPreview project={project} mode="modal" />
         </div>
 
         <div className="px-5 py-6 sm:px-7 sm:py-8">
