@@ -1,13 +1,11 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Check } from 'lucide-react';
-import { ContactSection, SiteFooter } from './components/ContactSection';
+import { ContactSection } from './components/ContactSection';
 import {
-  CapabilitiesSection,
-  EducationSection,
-  ExperienceSection,
+  ExperienceAndFocusSection,
   LeadProjectSection,
-  PrincipleSection,
   SelectedWorkSection,
+  SkillsAndEducationSection,
 } from './components/EditorialSections';
 import { HeroSection } from './components/HeroSection';
 import { Navbar } from './components/Navbar';
@@ -18,9 +16,8 @@ const FULLPAGE_SLIDES = [
   { id: 'top', label: 'Hero', navId: '' },
   { id: 'work', label: 'Featured Work', navId: 'work' },
   { id: 'more-work', label: 'More Projects', navId: 'work' },
-  { id: 'capabilities', label: 'Skills', navId: 'capabilities' },
-  { id: 'experience', label: 'Experience', navId: 'experience' },
-  { id: 'education', label: 'Education', navId: 'experience' },
+  { id: 'capabilities', label: 'Skills & Education', navId: 'capabilities' },
+  { id: 'experience', label: 'Experience & Focus', navId: 'experience' },
   { id: 'contact', label: 'Contact', navId: 'contact' },
 ] as const;
 
@@ -50,7 +47,7 @@ export default function App() {
           setActiveSlide(visible[0].target.id);
         }
       },
-      { rootMargin: '-22% 0px -50% 0px', threshold: [0.1, 0.35, 0.6] }
+      { threshold: [0.35, 0.55, 0.75] }
     );
 
     FULLPAGE_SLIDES.forEach(({ id }) => {
@@ -71,7 +68,7 @@ export default function App() {
   const handleReferenceProject = useCallback(
     (project: ProjectItem) => {
       setReferencedProject(project);
-      handleNavigate('inquiry-form');
+      handleNavigate('contact');
       showToast(`${project.title} added to your email draft`);
     },
     [handleNavigate, showToast]
@@ -96,18 +93,15 @@ export default function App() {
           onSelectProject={setActiveProject}
           onReferenceProject={handleReferenceProject}
         />
-        <CapabilitiesSection />
-        <ExperienceSection />
-        <EducationSection />
-        <PrincipleSection onStartDraft={() => handleNavigate('inquiry-form')} />
-        <ContactSection
-          referencedProject={referencedProject}
-          onClearReferencedProject={() => setReferencedProject(null)}
-          onNotify={showToast}
-        />
+        <SkillsAndEducationSection />
+        <ExperienceAndFocusSection onStartDraft={() => handleNavigate('contact')} />
       </main>
 
-      <SiteFooter />
+      <ContactSection
+        referencedProject={referencedProject}
+        onClearReferencedProject={() => setReferencedProject(null)}
+        onNotify={showToast}
+      />
 
       {/* Minimal full-page slide indicator (desktop only) */}
       <nav

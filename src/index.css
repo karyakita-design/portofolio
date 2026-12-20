@@ -24,21 +24,14 @@
     scrollbar-width: thin;
   }
 
-  /* Hybrid Full-Page Scroll on desktop:
-     Hero snaps cleanly as full-viewport slide; lower sections gently snap to top
-     with proximity while allowing smooth normal scroll through taller content. */
   @media (min-width: 1024px) {
     html {
-      scroll-snap-type: y proximity;
-    }
-
-    .fullpage-hero {
-      scroll-snap-align: start;
-      scroll-snap-stop: always;
+      scroll-snap-type: y mandatory;
     }
 
     .fullpage-section {
       scroll-snap-align: start;
+      scroll-snap-stop: always;
     }
   }
 

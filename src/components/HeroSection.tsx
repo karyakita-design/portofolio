@@ -13,7 +13,7 @@ export function HeroSection({ onViewProjects, onContact }: HeroSectionProps) {
   return (
     <section
       id="top"
-      className="fullpage-hero relative flex min-h-svh flex-col justify-between overflow-hidden border-b border-zinc-900 bg-[#090909] pt-16 lg:h-svh"
+      className="fullpage-section relative flex min-h-svh flex-col justify-between overflow-hidden border-b border-zinc-900 bg-[#090909] pt-16 lg:h-svh"
     >
       {/* Crimson stage illumination behind the portrait */}
       <div
