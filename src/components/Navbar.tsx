@@ -49,7 +49,7 @@ export function Navbar({ activeSection, onNavigate }: NavbarProps) {
           : 'border-b border-white/[0.06] bg-[#090909]/85 backdrop-blur-sm'
       }`}
     >
-      <div className="mx-auto flex h-16 max-w-[1320px] items-center justify-between gap-8 px-5 sm:px-8 lg:px-10">
+      <div className="flex h-16 w-full items-center justify-between gap-8 px-5 sm:px-8 lg:px-12 xl:px-16">
         {/* Zone 1: Single-line wordmark */}
         <button
           type="button"
@@ -109,7 +109,7 @@ export function Navbar({ activeSection, onNavigate }: NavbarProps) {
       {/* Mobile navigation drawer */}
       {mobileOpen && (
         <div className="border-t border-zinc-800 bg-[#0D0D0D] md:hidden">
-          <nav aria-label="Mobile navigation" className="mx-auto flex max-w-[1320px] flex-col px-5 py-4 sm:px-8">
+          <nav aria-label="Mobile navigation" className="flex w-full flex-col px-5 py-4 sm:px-8">
             {NAV_LINKS.map((link) => {
               const isActive = activeSection === link.id;
               return (

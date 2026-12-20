@@ -21,7 +21,7 @@ export function HeroSection({ onViewProjects, onContact }: HeroSectionProps) {
         aria-hidden="true"
       />
 
-      <div className="relative mx-auto max-w-[1320px] px-5 pt-6 pb-12 sm:px-8 sm:pt-8 sm:pb-16 lg:px-10 lg:pt-10 lg:pb-0">
+      <div className="relative w-full px-5 pt-6 pb-12 sm:px-8 sm:pt-8 sm:pb-16 lg:px-12 lg:pt-10 lg:pb-0 xl:px-16">
         {/* Subtle top editorial metadata row matching the reference poster */}
         <div className="flex flex-wrap items-center justify-between gap-4 text-[11px] font-medium tracking-[0.12em] text-zinc-400 uppercase">
           <div className="flex items-center gap-3">
@@ -44,7 +44,7 @@ export function HeroSection({ onViewProjects, onContact }: HeroSectionProps) {
             className="pointer-events-none absolute inset-x-0 top-0 z-0 flex justify-center overflow-hidden select-none"
             aria-hidden="true"
           >
-            <p className="hero-wordmark font-display text-[clamp(5.2rem,19.5vw,16.5rem)] leading-[0.82] font-bold tracking-[-0.02em] whitespace-nowrap uppercase opacity-95">
+            <p className="hero-wordmark font-display text-[clamp(5.2rem,20.5vw,22rem)] leading-[0.82] font-bold tracking-[-0.02em] whitespace-nowrap uppercase opacity-95">
               PORTFOLIO
             </p>
           </div>

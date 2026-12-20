@@ -115,7 +115,7 @@ export function ContactSection({ onNotify }: ContactSectionProps) {
 
   return (
     <footer id="contact" className="overflow-hidden bg-[#090909]">
-      <div className="mx-auto max-w-[1320px] px-5 py-16 sm:px-8 sm:py-20 lg:px-10">
+      <div className="w-full px-5 py-16 sm:px-8 sm:py-20 lg:px-12 xl:px-16">
         {/* Top Row: Heading + Direct Contact Channels + Laptop Showcase */}
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
           {/* Left: Heading */}
@@ -391,7 +391,7 @@ export function ContactSection({ onNotify }: ContactSectionProps) {
 
       {/* Bottom copyright bar */}
       <div className="border-t border-zinc-900 bg-[#060606]">
-        <div className="mx-auto flex max-w-[1320px] flex-col items-center justify-between gap-2 px-5 py-5 text-xs text-zinc-500 sm:flex-row sm:px-8 lg:px-10">
+        <div className="flex w-full flex-col items-center justify-between gap-2 px-5 py-5 text-xs text-zinc-500 sm:flex-row sm:px-8 lg:px-12 xl:px-16">
           <p>© {new Date().getFullYear()} {PROFILE.fullName}. All rights reserved.</p>
           <p>Jember, East Java · Universitas Jember</p>
         </div>

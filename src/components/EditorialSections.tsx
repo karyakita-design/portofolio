@@ -32,7 +32,7 @@ export function ProjectsSection({ onSelectProject, onOpenArchive }: ProjectsSect
       id="projects"
       className="border-b border-zinc-900 bg-[#0D0D0D] py-16 sm:py-20"
     >
-      <div className="mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-10">
+      <div className="w-full px-5 sm:px-8 lg:px-12 xl:px-16">
         <div className="flex flex-col justify-between gap-4 border-b border-zinc-800/90 pb-5 sm:flex-row sm:items-end">
           <div>
             <h2 className="font-display text-3xl font-bold tracking-[0.04em] text-white uppercase sm:text-4xl">
@@ -124,9 +124,9 @@ export function CredentialsBand() {
       id="skills"
       className="border-b border-zinc-900 bg-[#090909]"
     >
-      <div className="mx-auto grid max-w-[1320px] grid-cols-1 lg:grid-cols-12">
+      <div className="grid w-full grid-cols-1 lg:grid-cols-12">
         {/* Column 1: Education & Skills */}
-        <div className="border-b border-zinc-800/80 px-5 py-14 sm:px-8 lg:col-span-4 lg:border-r lg:border-b-0 lg:px-10 lg:py-16">
+        <div className="border-b border-zinc-800/80 px-5 py-14 sm:px-8 lg:col-span-4 lg:border-r lg:border-b-0 lg:px-12 lg:py-16 xl:px-16">
           <h2 className="font-display text-3xl font-bold tracking-[0.04em] text-white uppercase">
             Education &amp; Skills
           </h2>
