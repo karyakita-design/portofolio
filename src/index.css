@@ -1,0 +1,143 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Antonio", ui-sans-serif, system-ui, sans-serif;
+  --font-script: "Caveat", ui-serif, Georgia, cursive;
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+
+  --color-obsidian: #090909;
+  --color-surface: #111111;
+  --color-surface-elevated: #171717;
+  --color-hairline: #242424;
+  --color-crimson: #dc2626;
+  --color-crimson-deep: #8a0f0f;
+  --color-crimson-dark: #450606;
+}
+
+@layer base {
+  html {
+    background-color: #090909;
+    color: #f4f4f5;
+    font-family: var(--font-sans);
+    scroll-padding-top: 5.5rem;
+    scrollbar-color: #3f3f46 #090909;
+    scrollbar-width: thin;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #090909;
+    color: #f4f4f5;
+  }
+
+  :focus-visible {
+    outline: 2px solid #ef4444;
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background-color: #dc2626;
+    color: #ffffff;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-script {
+  font-family: var(--font-script);
+}
+
+.hero-wordmark {
+  background-image: linear-gradient(180deg, #e11d1d 0%, #b91c1c 48%, #4b0808 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.crimson-quote-surface {
+  background-image:
+    linear-gradient(135deg, rgba(220, 38, 38, 0.14) 0%, transparent 45%, rgba(0, 0, 0, 0.45) 100%),
+    linear-gradient(160deg, #8f0f0f 0%, #5e0808 55%, #3b0404 100%);
+}
+
+.editorial-reveal {
+  animation: editorialFadeUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.editorial-reveal-delay-1 {
+  animation: editorialFadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.08s both;
+}
+
+.editorial-reveal-delay-2 {
+  animation: editorialFadeUp 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.16s both;
+}
+
+.modal-panel-in {
+  animation: modalScaleIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.modal-backdrop-in {
+  animation: backdropFadeIn 0.18s ease-out both;
+}
+
+.toast-in {
+  animation: toastSlideUp 0.22s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes editorialFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes modalScaleIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes backdropFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes toastSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .editorial-reveal,
+  .editorial-reveal-delay-1,
+  .editorial-reveal-delay-2,
+  .modal-panel-in,
+  .modal-backdrop-in,
+  .toast-in {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
