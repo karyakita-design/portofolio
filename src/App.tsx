@@ -1,23 +1,34 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Check } from 'lucide-react';
-import { ContactSection } from './components/ContactSection';
-import { CredentialsBand, ProjectsSection } from './components/EditorialSections';
+import { ContactSection, SiteFooter } from './components/ContactSection';
+import {
+  CapabilitiesSection,
+  EducationSection,
+  ExperienceSection,
+  LeadProjectSection,
+  PrincipleSection,
+  SelectedWorkSection,
+} from './components/EditorialSections';
 import { HeroSection } from './components/HeroSection';
 import { Navbar } from './components/Navbar';
-import { ProjectDetailModal, ProjectsArchiveModal } from './components/ProjectModals';
+import { ProjectDetailModal } from './components/ProjectModals';
 import type { ProjectItem } from './data/portfolioData';
 
-const FULLPAGE_SLIDES = [
-  { id: 'top', label: 'Hero' },
-  { id: 'projects', label: 'Projects' },
-  { id: 'skills', label: 'Education, Skills & Experience' },
-  { id: 'contact', label: 'Contact' },
+const TRACKED_SECTIONS = [
+  { id: 'top', navId: '' },
+  { id: 'work', navId: 'work' },
+  { id: 'more-work', navId: 'work' },
+  { id: 'capabilities', navId: 'capabilities' },
+  { id: 'experience', navId: 'experience' },
+  { id: 'education', navId: 'education' },
+  { id: 'focus', navId: 'education' },
+  { id: 'contact', navId: 'contact' },
 ] as const;
 
 export default function App() {
-  const [activeSlide, setActiveSlide] = useState<string>('top');
+  const [activeNav, setActiveNav] = useState<string>('');
   const [activeProject, setActiveProject] = useState<ProjectItem | null>(null);
-  const [archiveOpen, setArchiveOpen] = useState(false);
+  const [referencedProject, setReferencedProject] = useState<ProjectItem | null>(null);
   const [toast, setToast] = useState<string | null>(null);
 
   const showToast = useCallback((message: string) => {
@@ -26,7 +37,7 @@ export default function App() {
 
   useEffect(() => {
     if (!toast) return;
-    const timer = window.setTimeout(() => setToast(null), 3000);
+    const timer = window.setTimeout(() => setToast(null), 3200);
     return () => window.clearTimeout(timer);
   }, [toast]);
 
@@ -36,14 +47,17 @@ export default function App() {
         const visible = entries
           .filter((entry) => entry.isIntersecting)
           .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (visible[0]?.target.id) {
-          setActiveSlide(visible[0].target.id);
+        const topId = visible[0]?.target.id;
+        if (!topId) return;
+        const match = TRACKED_SECTIONS.find((section) => section.id === topId);
+        if (match) {
+          setActiveNav(match.navId);
         }
       },
-      { threshold: [0.35, 0.55, 0.75] }
+      { rootMargin: '-25% 0px -55% 0px', threshold: [0.1, 0.35, 0.6] }
     );
 
-    FULLPAGE_SLIDES.forEach(({ id }) => {
+    TRACKED_SECTIONS.forEach(({ id }) => {
       const element = document.getElementById(id);
       if (element) observer.observe(element);
     });
@@ -52,80 +66,63 @@ export default function App() {
   }, []);
 
   const handleNavigate = useCallback((sectionId: string) => {
-    // Keep Experience and Skills snapping cleanly to the top of Slide 3 on desktop
-    const targetId =
-      sectionId === 'experience' && window.innerWidth >= 1024 ? 'skills' : sectionId;
-    const element = document.getElementById(targetId);
+    const element = document.getElementById(sectionId);
     if (element) {
       element.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   }, []);
 
-  const navActiveSection = activeSlide === 'top' ? '' : activeSlide;
+  const handleReferenceProject = useCallback(
+    (project: ProjectItem) => {
+      setReferencedProject(project);
+      handleNavigate('inquiry-form');
+      showToast(`${project.title} added to your email draft`);
+    },
+    [handleNavigate, showToast]
+  );
 
   return (
     <div className="min-h-screen bg-[#090909] text-[#F4F4F5]">
-      <Navbar activeSection={navActiveSection} onNavigate={handleNavigate} />
+      <Navbar activeSection={activeNav} onNavigate={handleNavigate} />
 
       <main>
         <HeroSection
-          onViewProjects={() => handleNavigate('projects')}
-          onContact={() => handleNavigate('contact')}
+          onViewWork={() => handleNavigate('work')}
+          onContact={() => handleNavigate('inquiry-form')}
         />
-        <ProjectsSection
+        <LeadProjectSection
           onSelectProject={setActiveProject}
-          onOpenArchive={() => setArchiveOpen(true)}
+          onReferenceProject={handleReferenceProject}
         />
-        <CredentialsBand />
+        <SelectedWorkSection
+          onSelectProject={setActiveProject}
+          onReferenceProject={handleReferenceProject}
+        />
+        <CapabilitiesSection />
+        <ExperienceSection />
+        <EducationSection />
+        <PrincipleSection onStartDraft={() => handleNavigate('inquiry-form')} />
+        <ContactSection
+          referencedProject={referencedProject}
+          onClearReferencedProject={() => setReferencedProject(null)}
+          onNotify={showToast}
+        />
       </main>
 
-      <ContactSection onNotify={showToast} />
-
-      {/* Minimal full-page slide indicator (desktop only) */}
-      <nav
-        aria-label="Page sections"
-        className="fixed top-1/2 right-4 z-30 hidden -translate-y-1/2 flex-col items-center gap-3 lg:flex"
-      >
-        {FULLPAGE_SLIDES.map((slide) => {
-          const isCurrent = activeSlide === slide.id;
-          return (
-            <button
-              key={slide.id}
-              type="button"
-              onClick={() => handleNavigate(slide.id)}
-              aria-label={`Jump to ${slide.label}`}
-              aria-current={isCurrent ? 'step' : undefined}
-              className="group flex h-5 w-5 cursor-pointer items-center justify-center"
-            >
-              <span
-                className={`block rounded-full transition-all duration-200 ${
-                  isCurrent
-                    ? 'h-5 w-1.5 bg-[#DC2626]'
-                    : 'h-1.5 w-1.5 bg-zinc-600 group-hover:bg-zinc-300'
-                }`}
-              />
-            </button>
-          );
-        })}
-      </nav>
+      <SiteFooter />
 
       <ProjectDetailModal
         project={activeProject}
         onClose={() => setActiveProject(null)}
         onSelectProject={setActiveProject}
-      />
-
-      <ProjectsArchiveModal
-        open={archiveOpen}
-        onClose={() => setArchiveOpen(false)}
-        onSelectProject={setActiveProject}
+        onReferenceProject={handleReferenceProject}
       />
 
       {toast && (
         <div
           role="status"
           aria-live="polite"
-          className="toast-in fixed right-5 bottom-5 z-50 flex items-center gap-2.5 rounded-sm border border-zinc-700 bg-[#141414] px-4 py-3 text-xs font-medium text-white shadow-[0_16px_40px_-10px_rgba(0,0,0,0.9)]"
+          className="toast-in fixed right-5 bottom-5 z-50 flex items-center gap-2.5 rounded-sm border border-zinc-700 bg-[#141416] px-4 py-3 text-sm font-medium text-white shadow-[0_16px_40px_-10px_rgba(0,0,0,0.9)]"
         >
           <Check className="h-4 w-4 shrink-0 text-[#EF4444]" aria-hidden="true" />
           <span>{toast}</span>

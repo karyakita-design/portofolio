@@ -1,18 +1,25 @@
 export type ProjectCategory = 'Web Studio' | 'Analytics' | 'Portal';
 
+export type InquiryTopic =
+  | 'Website Development'
+  | 'App Development'
+  | 'Graphic Design'
+  | 'Agri-Tech Collaboration'
+  | 'General Inquiry';
+
 export interface ProjectItem {
   id: string;
-  index: string;
   title: string;
   subtitle: string;
   category: ProjectCategory;
-  year: string;
+  status: string;
   role: string;
   domain: string;
   liveUrl: string;
   summary: string;
   overview: string;
   highlights: string[];
+  inquiryTopic: InquiryTopic;
   visualTheme: 'karyakita' | 'cmtaquant' | 'hmikomperta';
 }
 
@@ -20,117 +27,109 @@ export interface EducationItem {
   degree: string;
   institution: string;
   period: string;
+  note?: string;
 }
 
 export interface ExperienceItem {
   id: string;
-  index: string;
   title: string;
   organization: string;
   period: string;
   description: string;
-  icon: 'briefcase' | 'shield' | 'palette' | 'camera' | 'users';
 }
 
 export interface SkillGroup {
   id: string;
   label: string;
+  summary: string;
   items: string[];
 }
 
 export const PROFILE = {
   fullName: 'Daniel Akmal',
-  displayFirst: 'DANIEL',
-  displayLast: 'AKMAL',
-  greeting: "Hello, I'm",
-  signature: 'Daniel',
-  topLeftRoles: ['WEB & APP DEVELOPER', 'GRAPHIC DESIGNER'],
-  availabilityText: 'OPEN FOR COLLABORATION',
-  roleHeadline: 'WEB & APP DEVELOPER, GRAPHIC DESIGNER & AGRICULTURE STUDENT',
-  bio: 'I am an active Agriculture student at Universitas Jember with hands-on skills in web development, app building, graphic design, and visual art. Alongside leading campus organizations and committees, I enjoy crafting creative digital solutions with real-world impact—including innovation in agriculture.',
+  roleLine: 'Web & app developer, graphic designer, and agriculture student in Jember, Indonesia.',
+  bio: 'I design and build live websites, analytical interfaces, and student organization portals. Alongside my Agriculture studies at Universitas Jember, I pair visual craft with practical software for local businesses, student groups, and agri-tech ideas.',
   locationShort: 'Jember, East Java',
   locationFull: 'Jember, East Java, Indonesia',
-  sideNote: 'Blending digital craft, visual art, and agricultural insight.',
-  portraitUrl: '/assets/aistudio/daniel_rim_cutout.png',
+  institution: 'Universitas Jember',
+  availability: 'Available for website, app, graphic design, and agri-tech collaborations.',
+  portraitUrl: '/assets/aistudio/daniel_hero_dark.png',
   portraitAlt: 'Portrait of Daniel Akmal wearing the Universitas Jember blazer',
   phoneDisplay: '0812-3262-6562',
   phoneHref: 'tel:+6281232626562',
+  whatsappHref: 'https://wa.me/6281232626562',
   email: 'Danakm564@gmail.com',
   emailHref: 'mailto:Danakm564@gmail.com',
   instagramHandle: '@Da_nakm',
   instagramUrl: 'https://www.instagram.com/da_nakm',
-  quote:
-    'Great digital work connects clear function, honest visual craft, and real value for the communities it serves.',
-  quoteCallout: "LET'S CREATE SOMETHING IMPACTFUL TOGETHER.",
-  metrics: [
-    { value: '3+', label: 'Live Websites' },
-    { value: '5', label: 'Key Roles & Committees' },
-    { value: '1 Yr', label: 'Work Experience' },
-  ],
+  statement:
+    'Useful digital work connects clear structure, honest visual craft, and practical value for the people who rely on it.',
+  commissionNote:
+    'Websites, web applications, graphic design, and digital tools for agriculture or student organizations.',
 } as const;
 
 export const PROJECTS: ProjectItem[] = [
   {
     id: 'karyakita',
-    index: '01',
-    title: 'KARYAKITA',
+    title: 'KaryaKita',
     subtitle: 'Web Design Studio & Catalog',
     category: 'Web Studio',
-    year: 'Live',
+    status: 'Live website',
     role: 'Web Developer & Visual Designer',
     domain: 'karyakita.keismartfarm.my.id',
     liveUrl: 'https://karyakita.keismartfarm.my.id/',
     summary:
-      'A Jember-based web design studio and catalog showcasing modern free web design previews for businesses across Indonesia.',
+      'A Jember-based web design studio and catalog showing ready-to-browse website previews for Indonesian businesses.',
     overview:
-      'KaryaKita combines web development and visual creativity into a dedicated storefront where businesses can browse ready-made modern design previews and explore custom website creation services.',
+      'KaryaKita brings web development and visual design together in one storefront. Business owners can review ready-made modern website previews before requesting a custom build.',
     highlights: [
-      'Designed and built the complete KaryaKita showcase website from concept to live deployment.',
-      'Curated free web design preview catalog tailored for Indonesian businesses.',
-      'Focused on crisp responsive layout, clear service positioning, and visual presentation.',
+      'Designed and built the KaryaKita website from initial layout to live deployment.',
+      'Organized a free website preview catalog tailored to small and growing businesses in Indonesia.',
+      'Structured responsive layouts so clients can evaluate services and visual direction quickly.',
     ],
+    inquiryTopic: 'Website Development',
     visualTheme: 'karyakita',
   },
   {
     id: 'cmta-quant',
-    index: '02',
-    title: 'CMTA QUANT',
-    subtitle: 'Real-Time Analysis Terminal',
+    title: 'CMTA Quant',
+    subtitle: 'Quantitative Market Analysis Terminal',
     category: 'Analytics',
-    year: 'Live',
+    status: 'Live web app',
     role: 'Web & App Developer',
     domain: 'cmtaquant.cure.my.id',
     liveUrl: 'https://cmtaquant.cure.my.id/',
     summary:
-      'A real-time quantitative cryptocurrency market trend analyzer with multi-timeframe confluence scoring and backtesting.',
+      'A real-time cryptocurrency market trend analyzer combining multi-timeframe confluence scoring and walk-forward backtesting.',
     overview:
-      'CMTA Quant delivers a structured analytical workspace featuring market regime detection, a 5-factor trend scoring engine, derivatives interpretation, and walk-forward backtesting tools inside one terminal interface.',
+      'CMTA Quant organizes market regime detection, a five-factor trend scoring engine, derivatives context, and walk-forward backtesting inside one focused analytical workspace.',
     highlights: [
-      'Market regime detection paired with a 5-factor trend scoring engine.',
-      'Multi-timeframe confluence analysis and derivatives context in a single view.',
-      'Walk-forward backtesting workflow designed for fast data interpretation.',
+      'Pairs market regime detection with a five-factor trend scoring engine.',
+      'Combines multi-timeframe confluence readings and derivatives context in one screen.',
+      'Includes a walk-forward backtesting workflow built for rapid data review.',
     ],
+    inquiryTopic: 'App Development',
     visualTheme: 'cmtaquant',
   },
   {
     id: 'hmi-komperta-jember',
-    index: '03',
-    title: 'HMI KOMPERTA JEMBER',
+    title: 'HMI Komperta Jember',
     subtitle: 'Official Organization Portal',
     category: 'Portal',
-    year: 'Live',
+    status: 'Live portal',
     role: 'Web Developer',
     domain: 'hmikompertajember.cure.my.id',
     liveUrl: 'https://hmikompertajember.cure.my.id/',
     summary:
-      'Official digital portal for HMI Komisariat Pertanian Jember supporting member management, digital literacy, and news.',
+      'Official digital portal for HMI Komisariat Pertanian Jember supporting member access, digital literacy, book lending, and news.',
     overview:
-      'Built to centralize organizational operations for the Faculty of Agriculture chapter, bringing together member dashboards, login, new member registration, digital literacy resources, book lending, campus news, and LK-1 program access.',
+      'Built to centralize daily chapter operations for the Faculty of Agriculture chapter at Universitas Jember—covering member dashboards, login, new member registration, digital literacy materials, book lending, campus news, and LK-1 program details.',
     highlights: [
-      'Member dashboard, login access, and online new member registration flow.',
-      'Digital literacy hub alongside book lending and organization news updates.',
-      'Dedicated LK-1 information portal tailored to student chapter workflows.',
+      'Built member dashboard, sign-in access, and online registration for incoming members.',
+      'Added a digital literacy hub alongside book lending and chapter news updates.',
+      'Organized dedicated LK-1 program information around student chapter workflows.',
     ],
+    inquiryTopic: 'Website Development',
     visualTheme: 'hmikomperta',
   },
 ];
@@ -140,6 +139,7 @@ export const EDUCATION: EducationItem[] = [
     degree: 'B.Sc. in Agriculture',
     institution: 'Universitas Jember',
     period: '2024 – Present',
+    note: 'Studying agriculture while building web platforms, student portals, and visual design work.',
   },
   {
     degree: 'Senior High School',
@@ -161,80 +161,74 @@ export const EDUCATION: EducationItem[] = [
 export const EXPERIENCES: ExperienceItem[] = [
   {
     id: 'bali-work',
-    index: '01',
-    title: 'WORK EXPERIENCE IN BALI',
+    title: 'Work Experience in Bali',
     organization: 'Post-Graduation Role',
     period: '~1 Year',
     description:
-      'Worked professionally after completing boarding school education, adapting rapidly to a new environment before enrolling at Universitas Jember.',
-    icon: 'briefcase',
+      'Worked professionally after completing boarding school education, adapting quickly to a new environment before starting university at Universitas Jember.',
   },
   {
     id: 'panwaslu',
-    index: '02',
-    title: 'CHAIR, PANWASLU PEMIRA',
-    organization: 'BEM Faculty of Agriculture',
+    title: 'Chair, Panwaslu Pemira',
+    organization: 'BEM Faculty of Agriculture, Universitas Jember',
     period: 'Committee',
     description:
       'Led the student election supervisory committee for the faculty BEM election and coordinated member responsibilities.',
-    icon: 'shield',
   },
   {
     id: 'dies-natalis',
-    index: '03',
-    title: 'PDD — DIES NATALIS',
-    organization: 'Faculty of Agriculture, UNEJ',
+    title: 'Publication, Documentation & Design — Dies Natalis',
+    organization: 'Faculty of Agriculture, Universitas Jember',
     period: 'Committee',
     description:
-      'Contributed to publication, documentation, and visual design materials for the faculty anniversary celebration.',
-    icon: 'palette',
+      'Produced publication materials, event documentation, and visual design assets for the faculty anniversary celebration.',
   },
   {
     id: 'intermediate-training',
-    index: '04',
-    title: 'PDD — INTERMEDIATE TRAINING',
+    title: 'Publication, Documentation & Design — Intermediate Training',
     organization: 'Student Training Event',
     period: 'Committee',
     description:
-      'Produced publication graphics, event documentation, and cohesive visual assets across training sessions.',
-    icon: 'camera',
+      'Designed event graphics, documented sessions, and kept visual materials consistent across the training program.',
   },
   {
     id: 'esa-satria',
-    index: '05',
-    title: 'ESA & SATRIA MEMBER',
-    organization: 'English Student Assoc. · Pantri Patriot Bangsa',
+    title: 'Member, ESA & SATRIA',
+    organization: 'English Student Association · Pantri Patriot Bangsa',
     period: 'Organization',
     description:
-      'Active in English skill development through ESA and contributed to campus security and prayer-time guidance with SATRIA.',
-    icon: 'users',
+      'Practiced English communication through ESA and supported campus order and prayer-time coordination with SATRIA.',
   },
 ];
 
 export const SKILL_GROUPS: SkillGroup[] = [
   {
     id: 'tech',
-    label: 'Tech & Dev',
+    label: 'Web & App',
+    summary: 'Building responsive websites, web apps, and practical digital products.',
     items: ['Web Development', 'App Development', 'Digital Products'],
   },
   {
     id: 'design',
-    label: 'Design & Art',
+    label: 'Design & Visual Art',
+    summary: 'Combining digital layout work with traditional hand-drawn craft.',
     items: ['Graphic Design', 'Painting', 'Lettering & Semi-Calligraphy'],
   },
   {
     id: 'leadership',
     label: 'Leadership',
+    summary: 'Coordinating committees, student elections, and team deliverables.',
     items: ['Leadership', 'Team Coordination', 'Communication', 'Teamwork'],
   },
   {
     id: 'languages',
     label: 'Languages',
+    summary: 'Working fluency in Indonesian and foundational English.',
     items: ['Indonesian', 'Basic English'],
   },
 ];
 
-export const INTERESTS = [
+export const FOCUS_AREAS = [
   'Web & App Development',
   'Digital Technology',
   'Graphic Design',
@@ -243,7 +237,7 @@ export const INTERESTS = [
   'Leadership',
 ] as const;
 
-export const INQUIRY_TOPICS = [
+export const INQUIRY_TOPICS: readonly InquiryTopic[] = [
   'Website Development',
   'App Development',
   'Graphic Design',

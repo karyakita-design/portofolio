@@ -1,18 +1,15 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
+import { Check, Copy, Mail, X } from 'lucide-react';
 import {
-  ArrowRight,
-  CheckCircle2,
-  Copy,
-  Instagram,
-  Mail,
-  MapPin,
-  Phone,
-  Send,
-} from 'lucide-react';
-import { INQUIRY_TOPICS, PROFILE } from '../data/portfolioData';
-import { LaptopShowcase } from './ProjectMockups';
+  INQUIRY_TOPICS,
+  PROFILE,
+  type InquiryTopic,
+  type ProjectItem,
+} from '../data/portfolioData';
 
 interface ContactSectionProps {
+  referencedProject: ProjectItem | null;
+  onClearReferencedProject: () => void;
   onNotify: (message: string) => void;
 }
 
@@ -22,170 +19,183 @@ interface FormErrors {
   message?: string;
 }
 
-export function ContactSection({ onNotify }: ContactSectionProps) {
+export function ContactSection({
+  referencedProject,
+  onClearReferencedProject,
+  onNotify,
+}: ContactSectionProps) {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
-  const [topic, setTopic] = useState<string>(INQUIRY_TOPICS[0]);
+  const [topic, setTopic] = useState<InquiryTopic>(INQUIRY_TOPICS[0]);
   const [message, setMessage] = useState('');
   const [errors, setErrors] = useState<FormErrors>({});
-  const [submitted, setSubmitted] = useState(false);
+  const [draftReady, setDraftReady] = useState(false);
+  const [copiedKey, setCopiedKey] = useState<string | null>(null);
 
-  const handleCopy = async (value: string, label: string) => {
+  useEffect(() => {
+    if (referencedProject) {
+      setTopic(referencedProject.inquiryTopic);
+      setDraftReady(false);
+    }
+  }, [referencedProject]);
+
+  const handleCopy = async (value: string, label: string, key: string) => {
     try {
       await navigator.clipboard.writeText(value);
-      onNotify(`${label} copied to clipboard`);
+      setCopiedKey(key);
+      onNotify(`${label} copied`);
+      window.setTimeout(() => {
+        setCopiedKey((current) => (current === key ? null : current));
+      }, 2000);
     } catch {
-      onNotify(`Could not copy ${label.toLowerCase()}. Please select it manually.`);
+      onNotify(`Could not copy ${label.toLowerCase()}. Select and copy it manually.`);
     }
   };
 
   const validate = (): FormErrors => {
     const nextErrors: FormErrors = {};
     if (name.trim().length < 2) {
-      nextErrors.name = 'Please enter your name (at least 2 characters).';
+      nextErrors.name = 'Enter your name (at least 2 characters).';
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
-      nextErrors.email = 'Please enter a valid email address.';
+      nextErrors.email = 'Enter a valid email address.';
     }
     if (message.trim().length < 10) {
-      nextErrors.message = 'Please share a brief message (at least 10 characters).';
+      nextErrors.message = 'Add at least 10 characters about your project or question.';
     }
     return nextErrors;
   };
 
-  const handleSubmit = (event: FormEvent) => {
+  const handlePrepareDraft = (event: FormEvent) => {
     event.preventDefault();
     const validationErrors = validate();
     setErrors(validationErrors);
     if (Object.keys(validationErrors).length > 0) return;
-    setSubmitted(true);
-    onNotify('Inquiry ready — thank you for reaching out!');
+    setDraftReady(true);
+    onNotify('Email draft prepared below. Open your mail app or copy it to send.');
   };
 
-  const handleReset = () => {
+  const handleClear = () => {
     setName('');
     setEmail('');
     setTopic(INQUIRY_TOPICS[0]);
     setMessage('');
     setErrors({});
-    setSubmitted(false);
+    setDraftReady(false);
+    onClearReferencedProject();
   };
 
+  const subjectLine = referencedProject
+    ? `${topic} (Reference: ${referencedProject.title}) — from ${name.trim() || 'Portfolio Visitor'}`
+    : `${topic} — from ${name.trim() || 'Portfolio Visitor'}`;
+
+  const draftBody = [
+    'Hi Daniel,',
+    '',
+    referencedProject ? `Referenced project: ${referencedProject.title} (${referencedProject.domain})` : null,
+    `Project type: ${topic}`,
+    '',
+    message.trim(),
+    '',
+    `From: ${name.trim()}`,
+    `Reply email: ${email.trim()}`,
+  ]
+    .filter((line): line is string => line !== null)
+    .join('\n');
+
+  const fullCopyText = `To: ${PROFILE.email}\nSubject: ${subjectLine}\n\n${draftBody}`;
+
   const mailtoLink = `mailto:${PROFILE.email}?subject=${encodeURIComponent(
-    `${topic} — Inquiry from ${name || 'Portfolio Visitor'}`
-  )}&body=${encodeURIComponent(
-    `Hi Daniel,\n\n${message}\n\nBest regards,\n${name}${email ? `\n${email}` : ''}`
-  )}`;
+    subjectLine
+  )}&body=${encodeURIComponent(draftBody)}`;
 
   const contactItems = [
     {
+      key: 'email',
       label: 'Email',
       value: PROFILE.email,
-      icon: Mail,
-      copyValue: PROFILE.email,
       href: PROFILE.emailHref,
       external: false,
     },
     {
-      label: 'Phone',
+      key: 'phone',
+      label: 'Phone / WhatsApp',
       value: PROFILE.phoneDisplay,
-      icon: Phone,
-      copyValue: PROFILE.phoneDisplay,
-      href: PROFILE.phoneHref,
-      external: false,
+      href: PROFILE.whatsappHref,
+      external: true,
     },
     {
+      key: 'instagram',
       label: 'Instagram',
       value: PROFILE.instagramHandle,
-      icon: Instagram,
-      copyValue: PROFILE.instagramHandle,
       href: PROFILE.instagramUrl,
       external: true,
     },
     {
+      key: 'location',
       label: 'Location',
       value: PROFILE.locationFull,
-      icon: MapPin,
-      copyValue: PROFILE.locationFull,
       href: null,
       external: false,
     },
   ];
 
   return (
-    <footer
-      id="contact"
-      className="fullpage-section flex min-h-svh flex-col justify-between overflow-hidden bg-[#090909] pt-16"
-    >
-      <div className="flex w-full flex-1 flex-col justify-center px-5 py-10 sm:px-8 lg:px-12 lg:py-6 xl:px-16">
-        {/* Top Row: Heading + Direct Contact Channels + Laptop Showcase */}
-        <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-8">
-          {/* Left: Heading */}
-          <div className="lg:col-span-4">
-            <h2 className="font-display text-4xl leading-[0.94] font-bold tracking-[0.02em] text-white uppercase sm:text-5xl">
-              Let&apos;s Work
-              <br />
-              Together
+    <section id="contact" className="bg-[#090909] py-20 sm:py-24 lg:py-28">
+        <div className="mx-auto grid w-full max-w-7xl grid-cols-1 gap-14 px-5 sm:px-8 lg:grid-cols-12 lg:gap-16 lg:px-12">
+          {/* Left: Direct channels */}
+          <div className="lg:col-span-5">
+            <h2 className="font-display text-[clamp(2rem,5vw,3rem)] font-bold tracking-tight text-white">
+              Contact
             </h2>
-
-            <p className="mt-4 max-w-sm text-sm leading-relaxed text-zinc-400">
-              Open for website and app projects, graphic design, and digital collaborations
-              including agri-tech initiatives.
+            <p className="mt-3 max-w-md text-base leading-relaxed text-zinc-400">
+              {PROFILE.availability} Reach out directly or prepare an editable email draft on the
+              right.
             </p>
 
-            <a
-              href="#inquiry-form"
-              className="group mt-6 inline-flex items-center gap-3 text-xs font-semibold tracking-[0.1em] text-[#EF4444] uppercase transition-colors hover:text-white"
-            >
-              <span className="flex h-9 w-9 items-center justify-center rounded-full border border-[#DC2626]/60 transition-colors group-hover:bg-[#DC2626] group-hover:text-white">
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </span>
-              <span>Send a Message</span>
-            </a>
-          </div>
-
-          {/* Center: Contact list matching reference layout */}
-          <div className="lg:col-span-4">
-            <ul className="space-y-3 lg:space-y-2.5">
+            <ul className="mt-10 divide-y divide-zinc-800/90 border-t border-b border-zinc-800/90">
               {contactItems.map((item) => {
-                const Icon = item.icon;
+                const isCopied = copiedKey === item.key;
                 return (
                   <li
-                    key={item.label}
-                    className="flex items-center justify-between gap-3 border-b border-zinc-800/80 pb-2.5 last:border-b-0 last:pb-0"
+                    key={item.key}
+                    className="flex items-center justify-between gap-4 py-4"
                   >
-                    <div className="flex min-w-0 items-center gap-3.5">
-                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#DC2626]/45 bg-[#121212]">
-                        <Icon className="h-4 w-4 text-zinc-200" aria-hidden="true" />
-                      </span>
-                      <div className="min-w-0">
-                        <p className="text-[10px] font-medium tracking-[0.08em] text-zinc-500 uppercase">
-                          {item.label}
+                    <div className="min-w-0">
+                      <p className="text-xs font-medium text-zinc-400">{item.label}</p>
+                      {item.href ? (
+                        <a
+                          href={item.href}
+                          target={item.external ? '_blank' : undefined}
+                          rel={item.external ? 'noopener noreferrer' : undefined}
+                          className="mt-0.5 block truncate text-base font-medium text-zinc-100 transition-colors hover:text-[#EF4444]"
+                        >
+                          {item.value}
+                        </a>
+                      ) : (
+                        <p className="mt-0.5 truncate text-base font-medium text-zinc-100">
+                          {item.value}
                         </p>
-                        {item.href ? (
-                          <a
-                            href={item.href}
-                            target={item.external ? '_blank' : undefined}
-                            rel={item.external ? 'noopener noreferrer' : undefined}
-                            className="block truncate text-sm font-medium text-zinc-200 transition-colors hover:text-[#EF4444]"
-                          >
-                            {item.value}
-                          </a>
-                        ) : (
-                          <p className="truncate text-sm font-medium text-zinc-200">
-                            {item.value}
-                          </p>
-                        )}
-                      </div>
+                      )}
                     </div>
 
                     <button
                       type="button"
-                      onClick={() => handleCopy(item.copyValue, item.label)}
+                      onClick={() => handleCopy(item.value, item.label, item.key)}
                       aria-label={`Copy ${item.label}`}
-                      className="inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-sm border border-zinc-800 text-zinc-400 transition-colors hover:border-zinc-600 hover:text-white"
+                      className="inline-flex min-h-[38px] shrink-0 cursor-pointer items-center gap-1.5 rounded-sm border border-zinc-800 px-3 py-1.5 text-xs font-medium text-zinc-300 transition-colors hover:border-zinc-600 hover:text-white"
                     >
-                      <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                      {isCopied ? (
+                        <>
+                          <Check className="h-3.5 w-3.5 text-[#EF4444]" aria-hidden="true" />
+                          <span>Copied</span>
+                        </>
+                      ) : (
+                        <>
+                          <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                          <span>Copy</span>
+                        </>
+                      )}
                     </button>
                   </li>
                 );
@@ -193,206 +203,236 @@ export function ContactSection({ onNotify }: ContactSectionProps) {
             </ul>
           </div>
 
-          {/* Right: Sleek Dark Laptop Showcase */}
-          <div className="overflow-hidden px-3 py-2 lg:col-span-4">
-            <LaptopShowcase />
-          </div>
-        </div>
+          {/* Right: Honest editable email draft builder */}
+          <div id="inquiry-form" className="lg:col-span-7">
+            <h3 className="font-display text-2xl font-bold text-white sm:text-3xl">
+              Prepare an email draft
+            </h3>
+            <p className="mt-2 text-sm leading-relaxed text-zinc-400 [overflow-wrap:anywhere]">
+              Fill in your project details to generate a ready-to-send email draft for{' '}
+              <span className="text-zinc-200">{PROFILE.email}</span>. You review and send it from
+              your own email app or copy the text.
+            </p>
 
-        {/* Bottom Row: Working Validated Inquiry Form */}
-        <div
-          id="inquiry-form"
-          className="mt-10 border-t border-zinc-800/90 pt-8 lg:mt-6 lg:pt-6"
-        >
-          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-            <div className="lg:col-span-4">
-              <h3 className="font-display text-2xl font-bold tracking-[0.04em] text-white uppercase">
-                Start an Inquiry
-              </h3>
-              <p className="mt-2 max-w-xs text-sm leading-relaxed text-zinc-400">
-                Share your project idea or collaboration details and Daniel will follow up
-                via email or WhatsApp.
-              </p>
-            </div>
+            {referencedProject && (
+              <div className="mt-5 flex items-center justify-between gap-3 border border-zinc-800 bg-[#121214] px-4 py-3 text-sm">
+                <p className="text-zinc-200">
+                  Referenced work:{' '}
+                  <span className="font-semibold text-white">{referencedProject.title}</span>{' '}
+                  <span className="text-zinc-400">({referencedProject.domain})</span>
+                </p>
+                <button
+                  type="button"
+                  onClick={onClearReferencedProject}
+                  aria-label="Remove referenced project"
+                  className="inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-sm text-zinc-400 transition-colors hover:bg-zinc-800 hover:text-white"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
+            )}
 
-            <div className="lg:col-span-8">
-              {submitted ? (
-                <div className="border border-zinc-800 bg-[#111111] p-6 sm:p-8">
-                  <div className="flex items-start gap-3">
-                    <CheckCircle2
-                      className="mt-0.5 h-6 w-6 shrink-0 text-[#EF4444]"
-                      aria-hidden="true"
-                    />
-                    <div>
-                      <h4 className="font-display text-2xl font-bold tracking-[0.03em] text-white uppercase">
-                        Message Prepared
-                      </h4>
-                      <p className="mt-2 text-sm leading-relaxed text-zinc-300">
-                        Thank you, <span className="font-semibold text-white">{name}</span>.
-                        Your inquiry about <span className="text-zinc-100">{topic}</span> is
-                        ready. Open your email client below to send it straight to{' '}
-                        <span className="text-zinc-100">{PROFILE.email}</span>.
-                      </p>
+            {draftReady ? (
+              <div className="mt-6 border border-zinc-800 bg-[#111113] p-6 sm:p-7">
+                <p className="text-sm font-semibold text-white">Draft ready to send</p>
+                <p className="mt-1 text-sm text-zinc-400">
+                  Nothing has been sent yet. Open your email app to confirm and send, or copy the
+                  draft below.
+                </p>
 
-                      <div className="mt-6 flex flex-wrap items-center gap-3">
-                        <a
-                          href={mailtoLink}
-                          className="inline-flex min-h-[42px] items-center gap-2 rounded-sm bg-[#DC2626] px-5 py-2.5 text-xs font-semibold tracking-[0.08em] text-white uppercase transition-colors hover:bg-[#B91C1C]"
-                        >
-                          <Mail className="h-4 w-4" aria-hidden="true" />
-                          <span>Open in Email App</span>
-                        </a>
-                        <button
-                          type="button"
-                          onClick={handleReset}
-                          className="inline-flex min-h-[42px] cursor-pointer items-center rounded-sm border border-zinc-700 px-5 py-2.5 text-xs font-semibold tracking-[0.08em] text-zinc-200 uppercase transition-colors hover:border-zinc-400 hover:text-white"
-                        >
-                          Send Another Message
-                        </button>
-                      </div>
-                    </div>
+                <pre className="mt-5 overflow-x-auto border border-zinc-800 bg-[#090909] p-4 font-sans text-sm leading-relaxed whitespace-pre-wrap text-zinc-200">
+                  {fullCopyText}
+                </pre>
+
+                <div className="mt-6 flex flex-wrap items-center gap-3">
+                  <a
+                    href={mailtoLink}
+                    className="inline-flex min-h-[44px] items-center gap-2 rounded-sm bg-[#DC2626] px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#B91C1C]"
+                  >
+                    <Mail className="h-4 w-4" aria-hidden="true" />
+                    <span>Open email app</span>
+                  </a>
+
+                  <button
+                    type="button"
+                    onClick={() => handleCopy(fullCopyText, 'Draft text', 'draft')}
+                    className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-sm border border-zinc-700 px-4 py-2.5 text-sm font-medium text-zinc-100 transition-colors hover:border-zinc-500 hover:text-white"
+                  >
+                    {copiedKey === 'draft' ? (
+                      <>
+                        <Check className="h-4 w-4 text-[#EF4444]" aria-hidden="true" />
+                        <span>Copied draft</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="h-4 w-4" aria-hidden="true" />
+                        <span>Copy draft text</span>
+                      </>
+                    )}
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => setDraftReady(false)}
+                    className="inline-flex min-h-[44px] cursor-pointer items-center px-3 py-2 text-sm font-medium text-zinc-300 underline decoration-zinc-600 underline-offset-6 transition-colors hover:text-white"
+                  >
+                    Edit draft
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={handleClear}
+                    className="inline-flex min-h-[44px] cursor-pointer items-center px-2 py-2 text-sm text-zinc-400 transition-colors hover:text-zinc-200"
+                  >
+                    Clear
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <form
+                onSubmit={handlePrepareDraft}
+                noValidate
+                className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2"
+              >
+                <div>
+                  <label
+                    htmlFor="contact-name"
+                    className="block text-sm font-medium text-zinc-200"
+                  >
+                    Your name
+                  </label>
+                  <input
+                    id="contact-name"
+                    type="text"
+                    autoComplete="name"
+                    value={name}
+                    onChange={(event) => {
+                      setName(event.target.value);
+                      if (errors.name) setErrors((prev) => ({ ...prev, name: undefined }));
+                    }}
+                    placeholder="Budi Santoso"
+                    aria-invalid={Boolean(errors.name)}
+                    className={`mt-2 w-full rounded-sm border bg-[#111113] px-3.5 py-2.5 text-base text-white placeholder-zinc-500 transition-colors focus:border-[#DC2626] focus:outline-none ${
+                      errors.name ? 'border-[#EF4444]' : 'border-zinc-800'
+                    }`}
+                  />
+                  {errors.name && (
+                    <p role="alert" className="mt-1.5 text-xs text-[#FCA5A5]">
+                      {errors.name}
+                    </p>
+                  )}
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="contact-email"
+                    className="block text-sm font-medium text-zinc-200"
+                  >
+                    Your email
+                  </label>
+                  <input
+                    id="contact-email"
+                    type="email"
+                    autoComplete="email"
+                    value={email}
+                    onChange={(event) => {
+                      setEmail(event.target.value);
+                      if (errors.email) setErrors((prev) => ({ ...prev, email: undefined }));
+                    }}
+                    placeholder="you@example.com"
+                    aria-invalid={Boolean(errors.email)}
+                    className={`mt-2 w-full rounded-sm border bg-[#111113] px-3.5 py-2.5 text-base text-white placeholder-zinc-500 transition-colors focus:border-[#DC2626] focus:outline-none ${
+                      errors.email ? 'border-[#EF4444]' : 'border-zinc-800'
+                    }`}
+                  />
+                  {errors.email && (
+                    <p role="alert" className="mt-1.5 text-xs text-[#FCA5A5]">
+                      {errors.email}
+                    </p>
+                  )}
+                </div>
+
+                <div className="sm:col-span-2">
+                  <span className="block text-sm font-medium text-zinc-200">Project type</span>
+                  <div className="mt-2.5 flex flex-wrap gap-2">
+                    {INQUIRY_TOPICS.map((item) => (
+                      <button
+                        key={item}
+                        type="button"
+                        onClick={() => setTopic(item)}
+                        aria-pressed={topic === item}
+                        className={`min-h-[40px] cursor-pointer rounded-sm border px-3.5 py-1.5 text-left text-sm font-medium transition-colors ${
+                          topic === item
+                            ? 'border-[#DC2626] bg-[#DC2626] text-white'
+                            : 'border-zinc-800 bg-[#111113] text-zinc-300 hover:border-zinc-600 hover:text-white'
+                        }`}
+                      >
+                        {item}
+                      </button>
+                    ))}
                   </div>
                 </div>
-              ) : (
-                <form
-                  onSubmit={handleSubmit}
-                  noValidate
-                  className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:gap-3.5"
-                >
-                  <div>
-                    <label
-                      htmlFor="contact-name"
-                      className="block text-xs font-semibold tracking-[0.08em] text-zinc-300 uppercase"
-                    >
-                      Your Name
-                    </label>
-                    <input
-                      id="contact-name"
-                      type="text"
-                      value={name}
-                      onChange={(event) => {
-                        setName(event.target.value);
-                        if (errors.name) setErrors((prev) => ({ ...prev, name: undefined }));
-                      }}
-                      placeholder="e.g. Budi Santoso"
-                      aria-invalid={Boolean(errors.name)}
-                      className={`mt-2 w-full rounded-sm border bg-[#111111] px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 transition-colors focus:border-[#DC2626] focus:outline-none ${
-                        errors.name ? 'border-[#EF4444]' : 'border-zinc-800'
-                      }`}
-                    />
-                    {errors.name && (
-                      <p role="alert" className="mt-1.5 text-xs text-[#FCA5A5]">
-                        {errors.name}
-                      </p>
-                    )}
-                  </div>
 
-                  <div>
-                    <label
-                      htmlFor="contact-email"
-                      className="block text-xs font-semibold tracking-[0.08em] text-zinc-300 uppercase"
-                    >
-                      Email Address
-                    </label>
-                    <input
-                      id="contact-email"
-                      type="email"
-                      value={email}
-                      onChange={(event) => {
-                        setEmail(event.target.value);
-                        if (errors.email) setErrors((prev) => ({ ...prev, email: undefined }));
-                      }}
-                      placeholder="you@example.com"
-                      aria-invalid={Boolean(errors.email)}
-                      className={`mt-2 w-full rounded-sm border bg-[#111111] px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 transition-colors focus:border-[#DC2626] focus:outline-none ${
-                        errors.email ? 'border-[#EF4444]' : 'border-zinc-800'
-                      }`}
-                    />
-                    {errors.email && (
-                      <p role="alert" className="mt-1.5 text-xs text-[#FCA5A5]">
-                        {errors.email}
-                      </p>
-                    )}
-                  </div>
-
-                  <div className="sm:col-span-2">
-                    <span className="block text-xs font-semibold tracking-[0.08em] text-zinc-300 uppercase">
-                      Project Type
-                    </span>
-                    <div className="mt-2 flex flex-wrap gap-2">
-                      {INQUIRY_TOPICS.map((item) => (
-                        <button
-                          key={item}
-                          type="button"
-                          onClick={() => setTopic(item)}
-                          aria-pressed={topic === item}
-                          className={`cursor-pointer rounded-sm border px-3 py-1.5 text-xs font-medium whitespace-nowrap transition-colors ${
-                            topic === item
-                              ? 'border-[#DC2626] bg-[#DC2626] text-white'
-                              : 'border-zinc-800 bg-[#111111] text-zinc-300 hover:border-zinc-600 hover:text-white'
-                          }`}
-                        >
-                          {item}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="sm:col-span-2">
-                    <label
-                      htmlFor="contact-message"
-                      className="block text-xs font-semibold tracking-[0.08em] text-zinc-300 uppercase"
-                    >
-                      Project Details
-                    </label>
-                    <textarea
-                      id="contact-message"
-                      rows={2}
-                      value={message}
-                      onChange={(event) => {
-                        setMessage(event.target.value);
-                        if (errors.message) {
-                          setErrors((prev) => ({ ...prev, message: undefined }));
-                        }
-                      }}
-                      placeholder="Tell me about your website, app, design need, or collaboration idea..."
-                      aria-invalid={Boolean(errors.message)}
-                      className={`mt-1.5 min-h-[72px] w-full rounded-sm border bg-[#111111] px-3.5 py-2 text-sm text-white placeholder-zinc-500 transition-colors focus:border-[#DC2626] focus:outline-none ${
-                        errors.message ? 'border-[#EF4444]' : 'border-zinc-800'
-                      }`}
-                    />
-                    {errors.message && (
-                      <p role="alert" className="mt-1.5 text-xs text-[#FCA5A5]">
-                        {errors.message}
-                      </p>
-                    )}
-                  </div>
-
-                  <div className="flex flex-wrap items-center justify-between gap-4 sm:col-span-2">
-                    <p className="text-xs text-zinc-500">
-                      Response usually within 1–2 days via email or WhatsApp.
+                <div className="sm:col-span-2">
+                  <label
+                    htmlFor="contact-message"
+                    className="block text-sm font-medium text-zinc-200"
+                  >
+                    Project details
+                  </label>
+                  <textarea
+                    id="contact-message"
+                    rows={4}
+                    value={message}
+                    onChange={(event) => {
+                      setMessage(event.target.value);
+                      if (errors.message) {
+                        setErrors((prev) => ({ ...prev, message: undefined }));
+                      }
+                    }}
+                    placeholder="Describe the website, app, design work, or collaboration you have in mind..."
+                    aria-invalid={Boolean(errors.message)}
+                    className={`mt-2 min-h-[112px] w-full rounded-sm border bg-[#111113] px-3.5 py-2.5 text-base text-white placeholder-zinc-500 transition-colors focus:border-[#DC2626] focus:outline-none ${
+                      errors.message ? 'border-[#EF4444]' : 'border-zinc-800'
+                    }`}
+                  />
+                  {errors.message && (
+                    <p role="alert" className="mt-1.5 text-xs text-[#FCA5A5]">
+                      {errors.message}
                     </p>
-                    <button
-                      type="submit"
-                      className="inline-flex min-h-[42px] cursor-pointer items-center gap-2 rounded-sm bg-[#DC2626] px-6 py-2.5 text-xs font-semibold tracking-[0.08em] text-white uppercase transition-colors hover:bg-[#B91C1C]"
-                    >
-                      <Send className="h-3.5 w-3.5" aria-hidden="true" />
-                      <span>Send Inquiry</span>
-                    </button>
-                  </div>
-                </form>
-              )}
-            </div>
+                  )}
+                </div>
+
+                <div className="flex flex-col justify-between gap-4 pt-1 sm:col-span-2 sm:flex-row sm:items-center">
+                  <p className="max-w-sm text-xs leading-relaxed text-zinc-400">
+                    Generates a draft for your email app or clipboard. No message is sent until you
+                    confirm it yourself.
+                  </p>
+                  <button
+                    type="submit"
+                    className="inline-flex min-h-[46px] shrink-0 cursor-pointer items-center justify-center rounded-sm bg-[#DC2626] px-6 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#B91C1C]"
+                  >
+                    Prepare email draft
+                  </button>
+                </div>
+              </form>
+            )}
           </div>
         </div>
-      </div>
+      </section>
+  );
+}
 
-      {/* Bottom copyright bar */}
-      <div className="border-t border-zinc-900 bg-[#060606]">
-        <div className="flex w-full flex-col items-center justify-between gap-2 px-5 py-3.5 text-xs text-zinc-500 sm:flex-row sm:px-8 lg:px-12 xl:px-16">
-          <p>© {new Date().getFullYear()} {PROFILE.fullName}. All rights reserved.</p>
-          <p>Jember, East Java · Universitas Jember</p>
-        </div>
+export function SiteFooter() {
+  return (
+    <footer className="border-t border-zinc-900 bg-[#070707]">
+      <div className="mx-auto flex w-full max-w-7xl flex-col items-start justify-between gap-2 px-5 py-6 text-sm text-zinc-400 sm:flex-row sm:items-center sm:px-8 lg:px-12">
+        <p>
+          © {new Date().getFullYear()} {PROFILE.fullName}
+        </p>
+        <p>
+          {PROFILE.locationShort} · {PROFILE.institution}
+        </p>
       </div>
     </footer>
   );

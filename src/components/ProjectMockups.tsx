@@ -1,66 +1,65 @@
-import { ArrowUpRight, BookOpen, Globe, LayoutGrid, ShieldCheck, TrendingUp } from 'lucide-react';
 import type { ProjectItem } from '../data/portfolioData';
 
 interface ProjectPreviewProps {
   theme: ProjectItem['visualTheme'];
-  large?: boolean;
+  aspect?: 'wide' | 'standard' | 'tall';
 }
 
-export function ProjectPreview({ theme, large = false }: ProjectPreviewProps) {
+export function ProjectPreview({ theme, aspect = 'standard' }: ProjectPreviewProps) {
+  const aspectClass =
+    aspect === 'wide'
+      ? 'sm:aspect-[16/10]'
+      : aspect === 'tall'
+        ? 'sm:aspect-[16/11]'
+        : 'sm:aspect-[16/10]';
+
   if (theme === 'karyakita') {
+    const samples = [
+      { name: 'Company Profile', note: 'Clean service layout' },
+      { name: 'Local Storefront', note: 'Product showcase' },
+      { name: 'Custom Landing', note: 'Responsive build' },
+    ];
+
     return (
-      <div
-        className={`relative w-full overflow-hidden bg-[#0D0D0E] ${
-          large ? 'aspect-[16/10]' : 'aspect-[16/10]'
-        }`}
-      >
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_82%_28%,rgba(220,38,38,0.22),transparent_55%)]" />
-        <div className="flex h-full flex-col justify-between p-4 sm:p-5">
-          <div className="flex items-center justify-between border-b border-white/10 pb-2">
-            <span className="font-display text-[11px] font-semibold tracking-[0.14em] text-white uppercase">
-              KaryaKita
-            </span>
-            <span className="text-[10px] tracking-[0.08em] text-zinc-400">
-              Web Design Studio · Jember
-            </span>
+      <div className={`relative w-full overflow-hidden bg-[#121214] text-white ${aspectClass}`}>
+        <div className="flex h-full flex-col justify-between gap-5 p-5 sm:gap-0 sm:p-7">
+          <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-b border-zinc-800 pb-3 text-xs text-zinc-400">
+            <span className="font-display text-sm font-semibold text-white">KaryaKita</span>
+            <span>Jember · Web Design Studio</span>
           </div>
 
-          <div className="my-auto grid grid-cols-12 items-center gap-3 pt-2">
-            <div className="col-span-7">
-              <p className="font-display text-2xl leading-[0.95] font-bold tracking-tight text-white sm:text-[26px]">
-                KARYA
-                <br />
-                <span className="text-[#EF4444]">KITA</span> STUDIO
+          <div className="my-auto grid grid-cols-1 gap-5 py-2 sm:grid-cols-12 sm:items-end sm:py-4">
+            <div className="sm:col-span-6">
+              <p className="font-display text-2xl leading-[0.98] font-bold tracking-tight text-white sm:text-4xl">
+                Ready-made previews for Indonesian businesses.
               </p>
-              <p className="mt-2 max-w-[190px] text-[10px] leading-relaxed text-zinc-400">
-                Modern website catalog &amp; free design previews for businesses across Indonesia.
+              <p className="mt-3 max-w-xs text-xs leading-relaxed text-zinc-400 sm:text-sm">
+                Browse live layout demos before commissioning a custom website build.
               </p>
             </div>
-            <div className="col-span-5 space-y-2">
-              <div className="border border-white/10 bg-zinc-900/90 p-2">
-                <div className="mb-1.5 flex items-center justify-between">
-                  <LayoutGrid className="h-3 w-3 text-[#EF4444]" aria-hidden="true" />
-                  <span className="text-[9px] text-zinc-500">Preview</span>
+
+            <div className="grid grid-cols-1 gap-2 sm:col-span-6">
+              {samples.map((sample, idx) => (
+                <div
+                  key={sample.name}
+                  className={`flex flex-wrap items-center justify-between gap-2 border px-3.5 py-2.5 ${
+                    idx === 0
+                      ? 'border-[#DC2626]/60 bg-[#1B0E0E]'
+                      : 'border-zinc-800 bg-[#18181B]'
+                  }`}
+                >
+                  <span className="text-xs font-semibold text-zinc-100 sm:text-sm">
+                    {sample.name}
+                  </span>
+                  <span className="text-xs text-zinc-400">{sample.note}</span>
                 </div>
-                <div className="h-1.5 w-4/5 bg-white/80" />
-                <div className="mt-1 h-1 w-3/5 bg-zinc-600" />
-              </div>
-              <div className="grid grid-cols-2 gap-1.5">
-                <div className="h-8 border border-white/10 bg-[#1B1010] p-1.5">
-                  <div className="h-1 w-full bg-[#DC2626]/70" />
-                  <div className="mt-1.5 h-1 w-2/3 bg-zinc-600" />
-                </div>
-                <div className="h-8 border border-white/10 bg-zinc-900 p-1.5">
-                  <div className="h-1 w-4/5 bg-zinc-300" />
-                  <div className="mt-1.5 h-1 w-1/2 bg-zinc-700" />
-                </div>
-              </div>
+              ))}
             </div>
           </div>
 
-          <div className="flex items-center justify-between border-t border-white/10 pt-2 text-[10px] text-zinc-400">
-            <span className="tabular-nums">karyakita.keismartfarm.my.id</span>
-            <ArrowUpRight className="h-3.5 w-3.5 text-[#EF4444]" aria-hidden="true" />
+          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-zinc-800 pt-3 text-xs text-zinc-400">
+            <span className="[overflow-wrap:anywhere]">karyakita.keismartfarm.my.id</span>
+            <span className="text-zinc-200">Catalog preview</span>
           </div>
         </div>
       </div>
@@ -68,166 +67,112 @@ export function ProjectPreview({ theme, large = false }: ProjectPreviewProps) {
   }
 
   if (theme === 'cmtaquant') {
-    const bars = [26, 38, 32, 48, 42, 58, 52, 68, 60, 78, 72, 86];
+    const bars = [
+      { label: '1H', value: 42, active: false },
+      { label: '2H', value: 54, active: false },
+      { label: '4H', value: 64, active: false },
+      { label: '6H', value: 58, active: false },
+      { label: '12H', value: 76, active: true },
+      { label: '1D', value: 84, active: true },
+      { label: '3D', value: 79, active: true },
+      { label: '1W', value: 91, active: true },
+    ];
+
     return (
-      <div
-        className={`relative w-full overflow-hidden bg-[#ECEAE6] text-[#111111] ${
-          large ? 'aspect-[16/10]' : 'aspect-[16/10]'
-        }`}
-      >
-        <div className="flex h-full flex-col justify-between p-4 sm:p-5">
-          <div className="flex items-center justify-between border-b border-black/10 pb-2">
-            <span className="font-display text-[11px] font-bold tracking-[0.14em] text-[#111111] uppercase">
-              CMTA Quant
-            </span>
-            <span className="text-[10px] font-medium text-zinc-600">5-Factor Engine</span>
+      <div className={`relative w-full overflow-hidden bg-[#ECEAE4] text-[#141414] ${aspectClass}`}>
+        <div className="flex h-full flex-col justify-between gap-5 p-5 sm:gap-0 sm:p-7">
+          <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-b border-black/12 pb-3 text-xs text-zinc-600">
+            <span className="font-display text-sm font-bold text-[#141414]">CMTA Quant</span>
+            <span>5-Factor Trend Engine</span>
           </div>
 
-          <div className="my-auto grid grid-cols-12 items-end gap-3 pt-2">
-            <div className="col-span-6">
-              <p className="font-display text-2xl leading-[0.95] font-bold tracking-tight text-[#111111] sm:text-[26px]">
-                Market
-                <br />
-                Regime
-                <br />
-                Terminal
+          <div className="my-auto grid grid-cols-1 gap-5 py-2 sm:grid-cols-12 sm:items-end sm:py-4">
+            <div className="sm:col-span-5">
+              <p className="font-display text-2xl leading-[0.98] font-bold tracking-tight text-[#141414] sm:text-4xl">
+                Market Regime Terminal
               </p>
-              <div className="mt-2.5 flex items-center gap-1.5 text-[10px] font-semibold text-[#991B1B]">
-                <TrendingUp className="h-3 w-3" aria-hidden="true" />
-                <span>Multi-Timeframe Confluence</span>
-              </div>
+              <p className="mt-3 text-xs leading-relaxed text-zinc-700 sm:text-sm">
+                Multi-timeframe confluence, derivatives context, and walk-forward backtesting.
+              </p>
             </div>
-            <div className="col-span-6 bg-[#111111] p-3 text-white">
-              <div className="mb-2 flex items-center justify-between text-[9px] text-zinc-400">
-                <span>Trend Score</span>
-                <span className="tabular-nums text-[#EF4444]">Walk-Forward</span>
+
+            <div className="bg-[#141414] p-4 text-white sm:col-span-7">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-zinc-400">
+                <span>Confluence profile</span>
+                <span className="text-[#EF4444]">Walk-forward view</span>
               </div>
-              <div className="flex h-16 items-end gap-1">
-                {bars.map((height, idx) => (
-                  <div
-                    key={idx}
-                    className={`flex-1 ${
-                      idx >= 8 ? 'bg-[#DC2626]' : idx % 3 === 0 ? 'bg-zinc-600' : 'bg-zinc-300'
-                    }`}
-                    style={{ height: `${height}%` }}
-                  />
+
+              <div className="mt-4 flex h-24 items-end gap-1.5 sm:h-28 sm:gap-2" aria-hidden="true">
+                {bars.map((bar) => (
+                  <div key={bar.label} className="flex flex-1 flex-col items-center gap-1.5">
+                    <div className="flex h-20 w-full items-end sm:h-24">
+                      <div
+                        className={`w-full ${bar.active ? 'bg-[#DC2626]' : 'bg-zinc-600'}`}
+                        style={{ height: `${bar.value}%` }}
+                      />
+                    </div>
+                    <span className="tabular-nums text-[10px] text-zinc-400 sm:text-[11px]">
+                      {bar.label}
+                    </span>
+                  </div>
                 ))}
               </div>
             </div>
           </div>
 
-          <div className="flex items-center justify-between border-t border-black/10 pt-2 text-[10px] text-zinc-700">
-            <span className="tabular-nums">cmtaquant.cure.my.id</span>
-            <ArrowUpRight className="h-3.5 w-3.5 text-[#991B1B]" aria-hidden="true" />
+          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-black/12 pt-3 text-xs text-zinc-700">
+            <span className="[overflow-wrap:anywhere]">cmtaquant.cure.my.id</span>
+            <span className="font-medium text-[#991B1B]">Illustrative preview</span>
           </div>
         </div>
       </div>
     );
   }
 
+  const modules = [
+    { name: 'Member Dashboard', detail: 'Sign-in & cadre profile' },
+    { name: 'New Member Registration', detail: 'Online intake workflow' },
+    { name: 'Digital Literacy & Library', detail: 'Book lending & reading archive' },
+    { name: 'LK-1 & Chapter News', detail: 'Program info & announcements' },
+  ];
+
   return (
-    <div
-      className={`relative w-full overflow-hidden bg-[#121212] ${
-        large ? 'aspect-[16/10]' : 'aspect-[16/10]'
-      }`}
-    >
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_75%_60%,rgba(185,28,28,0.28),transparent_58%)]" />
-      <div className="flex h-full flex-col justify-between p-4 sm:p-5">
-        <div className="flex items-center justify-between border-b border-white/10 pb-2">
-          <span className="font-display text-[11px] font-semibold tracking-[0.14em] text-white uppercase">
-            HMI Komperta
+    <div className={`relative w-full overflow-hidden bg-[#141416] text-white ${aspectClass}`}>
+      <div className="flex h-full flex-col justify-between gap-5 p-5 sm:gap-0 sm:p-7">
+        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-b border-zinc-800 pb-3 text-xs text-zinc-400">
+          <span className="font-display text-sm font-semibold text-white">
+            HMI Komperta Jember
           </span>
-          <span className="text-[10px] text-zinc-400">Universitas Jember</span>
+          <span>Faculty of Agriculture · UNEJ</span>
         </div>
 
-        <div className="my-auto grid grid-cols-12 items-center gap-3 pt-2">
-          <div className="col-span-7">
-            <p className="font-display text-2xl leading-[0.95] font-bold tracking-tight text-white sm:text-[26px]">
-              OFFICIAL
-              <br />
-              CHAPTER
-              <br />
-              PORTAL
+        <div className="my-auto grid grid-cols-1 gap-5 py-2 sm:grid-cols-12 sm:items-center sm:py-4">
+          <div className="sm:col-span-5">
+            <p className="font-display text-2xl leading-[0.98] font-bold tracking-tight text-white sm:text-4xl">
+              Official Chapter Portal
             </p>
-            <p className="mt-2 text-[10px] leading-relaxed text-zinc-400">
-              Member dashboard, digital literacy, book lending, and LK-1 registration.
+            <p className="mt-3 text-xs leading-relaxed text-zinc-400 sm:text-sm">
+              Central workspace for student organization members, literacy resources, and updates.
             </p>
           </div>
-          <div className="col-span-5 space-y-2 border border-white/10 bg-black/50 p-2.5">
-            <div className="flex items-center gap-2 border-b border-white/10 pb-1.5 text-[10px] text-zinc-200">
-              <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-[#EF4444]" aria-hidden="true" />
-              <span className="truncate">Cadre Access</span>
-            </div>
-            <div className="flex items-center gap-2 border-b border-white/10 pb-1.5 text-[10px] text-zinc-300">
-              <BookOpen className="h-3.5 w-3.5 shrink-0 text-zinc-400" aria-hidden="true" />
-              <span className="truncate">Library &amp; News</span>
-            </div>
-            <div className="flex items-center gap-2 text-[10px] text-zinc-300">
-              <Globe className="h-3.5 w-3.5 shrink-0 text-zinc-400" aria-hidden="true" />
-              <span className="truncate">LK-1 Portal</span>
-            </div>
+
+          <div className="divide-y divide-zinc-800 border border-zinc-800 bg-[#0E0E10] sm:col-span-7">
+            {modules.map((mod) => (
+              <div
+                key={mod.name}
+                className="flex flex-wrap items-baseline justify-between gap-2 px-3.5 py-2.5"
+              >
+                <span className="text-xs font-semibold text-zinc-100 sm:text-sm">{mod.name}</span>
+                <span className="text-xs text-zinc-400">{mod.detail}</span>
+              </div>
+            ))}
           </div>
         </div>
 
-        <div className="flex items-center justify-between border-t border-white/10 pt-2 text-[10px] text-zinc-400">
-          <span className="tabular-nums">hmikompertajember.cure.my.id</span>
-          <ArrowUpRight className="h-3.5 w-3.5 text-[#EF4444]" aria-hidden="true" />
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-zinc-800 pt-3 text-xs text-zinc-400">
+          <span className="[overflow-wrap:anywhere]">hmikompertajember.cure.my.id</span>
+          <span className="text-zinc-200">Portal structure</span>
         </div>
-      </div>
-    </div>
-  );
-}
-
-export function LaptopShowcase() {
-  return (
-    <div className="relative mx-auto w-full max-w-[400px] select-none" aria-hidden="true">
-      <div className="relative overflow-hidden rounded-t-xl border border-zinc-700/80 bg-[#0A0A0A] p-2 shadow-[0_32px_60px_-20px_rgba(0,0,0,0.9)]">
-        <div className="mb-1.5 flex items-center justify-center">
-          <span className="h-1.5 w-1.5 rounded-full bg-zinc-700" />
-        </div>
-        <div className="relative overflow-hidden border border-zinc-800 bg-[#090909] p-4">
-          <div className="pointer-events-none absolute -top-12 -right-8 h-44 w-44 rounded-full bg-[#DC2626]/25 blur-3xl" />
-          <div className="relative z-10 grid grid-cols-12 items-center gap-4">
-            <div className="col-span-6">
-              <p className="font-display text-2xl leading-[0.95] font-bold tracking-tight text-white">
-                BUILD
-                <br />
-                DIGITAL
-                <br />
-                <span className="text-[#EF4444]">EXPERIENCES</span>
-              </p>
-              <p className="mt-2.5 text-[10px] leading-relaxed text-zinc-400">
-                Websites, apps, and graphic design tailored for real impact.
-              </p>
-            </div>
-            <div className="col-span-6 space-y-2">
-              <div className="border border-zinc-800 bg-zinc-950/90 p-2">
-                <div className="flex items-center justify-between text-[9px] text-zinc-400">
-                  <span>01</span>
-                  <span className="text-zinc-200">KaryaKita</span>
-                </div>
-                <div className="mt-1.5 h-1 w-full bg-[#DC2626]" />
-              </div>
-              <div className="border border-zinc-800 bg-zinc-950/90 p-2">
-                <div className="flex items-center justify-between text-[9px] text-zinc-400">
-                  <span>02</span>
-                  <span className="text-zinc-200">CMTA Quant</span>
-                </div>
-                <div className="mt-1.5 h-1 w-4/5 bg-zinc-500" />
-              </div>
-              <div className="border border-zinc-800 bg-zinc-950/90 p-2">
-                <div className="flex items-center justify-between text-[9px] text-zinc-400">
-                  <span>03</span>
-                  <span className="text-zinc-200">HMI Komperta</span>
-                </div>
-                <div className="mt-1.5 h-1 w-3/5 bg-zinc-700" />
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div className="relative mx-auto h-3 w-[106%] -translate-x-[3%] rounded-b-xl border-x border-b border-zinc-700/70 bg-gradient-to-b from-zinc-800 to-zinc-950">
-        <div className="mx-auto h-1.5 w-20 rounded-b bg-zinc-950/80" />
       </div>
     </div>
   );
