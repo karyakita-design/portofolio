@@ -43,10 +43,10 @@ export function Navbar({ activeSection, onNavigate }: NavbarProps) {
 
   return (
     <header
-      className={`sticky top-0 z-40 transition-colors duration-200 ${
+      className={`fixed inset-x-0 top-0 z-40 transition-colors duration-200 ${
         scrolled
           ? 'border-b border-zinc-800/90 bg-[#090909]/92 backdrop-blur-md'
-          : 'border-b border-white/[0.06] bg-[#090909]/85 backdrop-blur-sm'
+          : 'border-b border-white/[0.06] bg-[#090909]/80 backdrop-blur-sm'
       }`}
     >
       <div className="flex h-16 w-full items-center justify-between gap-8 px-5 sm:px-8 lg:px-12 xl:px-16">

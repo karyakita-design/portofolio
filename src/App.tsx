@@ -7,10 +7,15 @@ import { Navbar } from './components/Navbar';
 import { ProjectDetailModal, ProjectsArchiveModal } from './components/ProjectModals';
 import type { ProjectItem } from './data/portfolioData';
 
-const SECTION_IDS = ['projects', 'skills', 'experience', 'contact'] as const;
+const FULLPAGE_SLIDES = [
+  { id: 'top', label: 'Hero' },
+  { id: 'projects', label: 'Projects' },
+  { id: 'skills', label: 'Education, Skills & Experience' },
+  { id: 'contact', label: 'Contact' },
+] as const;
 
 export default function App() {
-  const [activeSection, setActiveSection] = useState<string>('projects');
+  const [activeSlide, setActiveSlide] = useState<string>('top');
   const [activeProject, setActiveProject] = useState<ProjectItem | null>(null);
   const [archiveOpen, setArchiveOpen] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
@@ -32,13 +37,13 @@ export default function App() {
           .filter((entry) => entry.isIntersecting)
           .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
         if (visible[0]?.target.id) {
-          setActiveSection(visible[0].target.id);
+          setActiveSlide(visible[0].target.id);
         }
       },
-      { rootMargin: '-25% 0px -55% 0px', threshold: [0.1, 0.3, 0.6] }
+      { threshold: [0.35, 0.55, 0.75] }
     );
 
-    SECTION_IDS.forEach((id) => {
+    FULLPAGE_SLIDES.forEach(({ id }) => {
       const element = document.getElementById(id);
       if (element) observer.observe(element);
     });
@@ -47,19 +52,20 @@ export default function App() {
   }, []);
 
   const handleNavigate = useCallback((sectionId: string) => {
-    if (sectionId === 'top') {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      return;
-    }
-    const element = document.getElementById(sectionId);
+    // Keep Experience and Skills snapping cleanly to the top of Slide 3 on desktop
+    const targetId =
+      sectionId === 'experience' && window.innerWidth >= 1024 ? 'skills' : sectionId;
+    const element = document.getElementById(targetId);
     if (element) {
       element.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   }, []);
 
+  const navActiveSection = activeSlide === 'top' ? '' : activeSlide;
+
   return (
     <div className="min-h-screen bg-[#090909] text-[#F4F4F5]">
-      <Navbar activeSection={activeSection} onNavigate={handleNavigate} />
+      <Navbar activeSection={navActiveSection} onNavigate={handleNavigate} />
 
       <main>
         <HeroSection
@@ -74,6 +80,34 @@ export default function App() {
       </main>
 
       <ContactSection onNotify={showToast} />
+
+      {/* Minimal full-page slide indicator (desktop only) */}
+      <nav
+        aria-label="Page sections"
+        className="fixed top-1/2 right-4 z-30 hidden -translate-y-1/2 flex-col items-center gap-3 lg:flex"
+      >
+        {FULLPAGE_SLIDES.map((slide) => {
+          const isCurrent = activeSlide === slide.id;
+          return (
+            <button
+              key={slide.id}
+              type="button"
+              onClick={() => handleNavigate(slide.id)}
+              aria-label={`Jump to ${slide.label}`}
+              aria-current={isCurrent ? 'step' : undefined}
+              className="group flex h-5 w-5 cursor-pointer items-center justify-center"
+            >
+              <span
+                className={`block rounded-full transition-all duration-200 ${
+                  isCurrent
+                    ? 'h-5 w-1.5 bg-[#DC2626]'
+                    : 'h-1.5 w-1.5 bg-zinc-600 group-hover:bg-zinc-300'
+                }`}
+              />
+            </button>
+          );
+        })}
+      </nav>
 
       <ProjectDetailModal
         project={activeProject}

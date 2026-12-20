@@ -8,7 +8,6 @@ import {
   MapPin,
   Phone,
   Send,
-  Sparkles,
 } from 'lucide-react';
 import { INQUIRY_TOPICS, PROFILE } from '../data/portfolioData';
 import { LaptopShowcase } from './ProjectMockups';
@@ -114,20 +113,19 @@ export function ContactSection({ onNotify }: ContactSectionProps) {
   ];
 
   return (
-    <footer id="contact" className="overflow-hidden bg-[#090909]">
-      <div className="w-full px-5 py-16 sm:px-8 sm:py-20 lg:px-12 xl:px-16">
+    <footer
+      id="contact"
+      className="fullpage-section flex min-h-svh flex-col justify-between overflow-hidden bg-[#090909] pt-16"
+    >
+      <div className="flex w-full flex-1 flex-col justify-center px-5 py-10 sm:px-8 lg:px-12 lg:py-6 xl:px-16">
         {/* Top Row: Heading + Direct Contact Channels + Laptop Showcase */}
-        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
+        <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-8">
           {/* Left: Heading */}
           <div className="lg:col-span-4">
             <h2 className="font-display text-4xl leading-[0.94] font-bold tracking-[0.02em] text-white uppercase sm:text-5xl">
               Let&apos;s Work
               <br />
-              Together{' '}
-              <Sparkles
-                className="mb-2 inline-block h-5 w-5 text-[#EF4444]"
-                aria-hidden="true"
-              />
+              Together
             </h2>
 
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-zinc-400">
@@ -148,13 +146,13 @@ export function ContactSection({ onNotify }: ContactSectionProps) {
 
           {/* Center: Contact list matching reference layout */}
           <div className="lg:col-span-4">
-            <ul className="space-y-4">
+            <ul className="space-y-3 lg:space-y-2.5">
               {contactItems.map((item) => {
                 const Icon = item.icon;
                 return (
                   <li
                     key={item.label}
-                    className="flex items-center justify-between gap-3 border-b border-zinc-800/80 pb-3.5 last:border-b-0 last:pb-0"
+                    className="flex items-center justify-between gap-3 border-b border-zinc-800/80 pb-2.5 last:border-b-0 last:pb-0"
                   >
                     <div className="flex min-w-0 items-center gap-3.5">
                       <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#DC2626]/45 bg-[#121212]">
@@ -204,7 +202,7 @@ export function ContactSection({ onNotify }: ContactSectionProps) {
         {/* Bottom Row: Working Validated Inquiry Form */}
         <div
           id="inquiry-form"
-          className="mt-16 border-t border-zinc-800/90 pt-12"
+          className="mt-10 border-t border-zinc-800/90 pt-8 lg:mt-6 lg:pt-6"
         >
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
             <div className="lg:col-span-4">
@@ -259,7 +257,7 @@ export function ContactSection({ onNotify }: ContactSectionProps) {
                 <form
                   onSubmit={handleSubmit}
                   noValidate
-                  className="grid grid-cols-1 gap-5 sm:grid-cols-2"
+                  className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:gap-3.5"
                 >
                   <div>
                     <label
@@ -349,7 +347,7 @@ export function ContactSection({ onNotify }: ContactSectionProps) {
                     </label>
                     <textarea
                       id="contact-message"
-                      rows={4}
+                      rows={2}
                       value={message}
                       onChange={(event) => {
                         setMessage(event.target.value);
@@ -359,7 +357,7 @@ export function ContactSection({ onNotify }: ContactSectionProps) {
                       }}
                       placeholder="Tell me about your website, app, design need, or collaboration idea..."
                       aria-invalid={Boolean(errors.message)}
-                      className={`mt-2 w-full rounded-sm border bg-[#111111] px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 transition-colors focus:border-[#DC2626] focus:outline-none ${
+                      className={`mt-1.5 min-h-[72px] w-full rounded-sm border bg-[#111111] px-3.5 py-2 text-sm text-white placeholder-zinc-500 transition-colors focus:border-[#DC2626] focus:outline-none ${
                         errors.message ? 'border-[#EF4444]' : 'border-zinc-800'
                       }`}
                     />
@@ -391,7 +389,7 @@ export function ContactSection({ onNotify }: ContactSectionProps) {
 
       {/* Bottom copyright bar */}
       <div className="border-t border-zinc-900 bg-[#060606]">
-        <div className="flex w-full flex-col items-center justify-between gap-2 px-5 py-5 text-xs text-zinc-500 sm:flex-row sm:px-8 lg:px-12 xl:px-16">
+        <div className="flex w-full flex-col items-center justify-between gap-2 px-5 py-3.5 text-xs text-zinc-500 sm:flex-row sm:px-8 lg:px-12 xl:px-16">
           <p>© {new Date().getFullYear()} {PROFILE.fullName}. All rights reserved.</p>
           <p>Jember, East Java · Universitas Jember</p>
         </div>

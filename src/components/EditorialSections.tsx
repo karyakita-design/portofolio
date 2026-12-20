@@ -6,7 +6,6 @@ import {
   Palette,
   Quote,
   Shield,
-  Sparkles,
   Users,
 } from 'lucide-react';
 import {
@@ -30,7 +29,7 @@ export function ProjectsSection({ onSelectProject, onOpenArchive }: ProjectsSect
   return (
     <section
       id="projects"
-      className="border-b border-zinc-900 bg-[#0D0D0D] py-16 sm:py-20"
+      className="fullpage-section flex min-h-svh flex-col justify-center overflow-hidden border-b border-zinc-900 bg-[#0D0D0D] pt-24 pb-16 lg:h-svh lg:pt-16 lg:pb-6"
     >
       <div className="w-full px-5 sm:px-8 lg:px-12 xl:px-16">
         <div className="flex flex-col justify-between gap-4 border-b border-zinc-800/90 pb-5 sm:flex-row sm:items-end">
@@ -122,25 +121,25 @@ export function CredentialsBand() {
   return (
     <section
       id="skills"
-      className="border-b border-zinc-900 bg-[#090909]"
+      className="fullpage-section flex min-h-svh flex-col border-b border-zinc-900 bg-[#090909] pt-16"
     >
-      <div className="grid w-full grid-cols-1 lg:grid-cols-12">
+      <div className="grid w-full flex-1 grid-cols-1 lg:grid-cols-12">
         {/* Column 1: Education & Skills */}
-        <div className="border-b border-zinc-800/80 px-5 py-14 sm:px-8 lg:col-span-4 lg:border-r lg:border-b-0 lg:px-12 lg:py-16 xl:px-16">
+        <div className="flex flex-col justify-center border-b border-zinc-800/80 px-5 py-10 sm:px-8 lg:col-span-4 lg:border-r lg:border-b-0 lg:px-10 lg:py-8 xl:px-14">
           <h2 className="font-display text-3xl font-bold tracking-[0.04em] text-white uppercase">
             Education &amp; Skills
           </h2>
 
           {/* Education */}
-          <div className="mt-8">
+          <div className="mt-5">
             <h3 className="text-xs font-semibold tracking-[0.12em] text-[#EF4444] uppercase">
               Education
             </h3>
-            <ul className="mt-4 divide-y divide-zinc-800/80">
+            <ul className="mt-3 divide-y divide-zinc-800/80">
               {EDUCATION.map((item) => (
                 <li
                   key={`${item.institution}-${item.period}`}
-                  className="flex items-start justify-between gap-4 py-3.5 first:pt-0"
+                  className="flex items-start justify-between gap-4 py-2.5 first:pt-0"
                 >
                   <div className="min-w-0">
                     <p className="text-sm font-semibold text-white">{item.degree}</p>
@@ -155,7 +154,7 @@ export function CredentialsBand() {
           </div>
 
           {/* Skills with functional filter tabs */}
-          <div className="mt-10 border-t border-zinc-800/80 pt-8">
+          <div className="mt-6 border-t border-zinc-800/80 pt-5">
             <h3 className="text-xs font-semibold tracking-[0.12em] text-[#EF4444] uppercase">
               Skills
             </h3>
@@ -214,13 +213,13 @@ export function CredentialsBand() {
         {/* Column 2: Experience & Leadership Timeline (01-05) */}
         <div
           id="experience"
-          className="border-b border-zinc-800/80 px-5 py-14 sm:px-8 lg:col-span-5 lg:border-r lg:border-b-0 lg:px-10 lg:py-16"
+          className="flex flex-col justify-center border-b border-zinc-800/80 px-5 py-10 sm:px-8 lg:col-span-5 lg:border-r lg:border-b-0 lg:px-10 lg:py-8 xl:px-14"
         >
           <h2 className="font-display text-3xl font-bold tracking-[0.04em] text-white uppercase">
             Experience &amp; Roles
           </h2>
 
-          <div className="relative mt-8 space-y-6">
+          <div className="relative mt-6 space-y-4">
             {/* Subtle connecting vertical line */}
             <div
               className="pointer-events-none absolute top-5 bottom-5 left-[49px] hidden w-px bg-zinc-800 sm:block"
@@ -257,7 +256,7 @@ export function CredentialsBand() {
         </div>
 
         {/* Column 3: Crimson Quote & Interests Panel */}
-        <aside className="crimson-quote-surface relative flex flex-col justify-between overflow-hidden px-6 py-14 sm:px-8 lg:col-span-3 lg:px-8 lg:py-16">
+        <aside className="crimson-quote-surface relative flex flex-col justify-between overflow-hidden px-6 py-10 sm:px-8 lg:col-span-3 lg:px-8 lg:py-10 xl:px-10">
           <div>
             <Quote className="h-9 w-9 text-[#FCA5A5]/80" aria-hidden="true" />
             <blockquote className="mt-6 text-xl font-medium leading-snug text-white">
@@ -277,11 +276,10 @@ export function CredentialsBand() {
               {INTERESTS.join(' · ')}
             </p>
 
-            <div className="mt-8 flex items-center justify-between gap-3">
+            <div className="mt-8">
               <p className="text-[11px] font-semibold leading-snug tracking-[0.08em] text-white uppercase">
                 {PROFILE.quoteCallout}
               </p>
-              <Sparkles className="h-4 w-4 shrink-0 text-red-200" aria-hidden="true" />
             </div>
           </div>
         </aside>

@@ -180,12 +180,12 @@ export function ProjectPreview({ theme, large = false }: ProjectPreviewProps) {
 
 export function LaptopShowcase() {
   return (
-    <div className="relative mx-auto w-full max-w-[460px] select-none" aria-hidden="true">
-      <div className="relative overflow-hidden rounded-t-xl border border-zinc-700/80 bg-[#0A0A0A] p-2.5 shadow-[0_32px_60px_-20px_rgba(0,0,0,0.9)]">
-        <div className="mb-2 flex items-center justify-center">
+    <div className="relative mx-auto w-full max-w-[400px] select-none" aria-hidden="true">
+      <div className="relative overflow-hidden rounded-t-xl border border-zinc-700/80 bg-[#0A0A0A] p-2 shadow-[0_32px_60px_-20px_rgba(0,0,0,0.9)]">
+        <div className="mb-1.5 flex items-center justify-center">
           <span className="h-1.5 w-1.5 rounded-full bg-zinc-700" />
         </div>
-        <div className="relative overflow-hidden border border-zinc-800 bg-[#090909] p-5">
+        <div className="relative overflow-hidden border border-zinc-800 bg-[#090909] p-4">
           <div className="pointer-events-none absolute -top-12 -right-8 h-44 w-44 rounded-full bg-[#DC2626]/25 blur-3xl" />
           <div className="relative z-10 grid grid-cols-12 items-center gap-4">
             <div className="col-span-6">

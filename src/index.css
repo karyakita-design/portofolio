@@ -19,9 +19,20 @@
     background-color: #090909;
     color: #f4f4f5;
     font-family: var(--font-sans);
-    scroll-padding-top: 5.5rem;
+    scroll-padding-top: 0;
     scrollbar-color: #3f3f46 #090909;
     scrollbar-width: thin;
+  }
+
+  @media (min-width: 1024px) {
+    html {
+      scroll-snap-type: y mandatory;
+    }
+
+    .fullpage-section {
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+    }
   }
 
   body {

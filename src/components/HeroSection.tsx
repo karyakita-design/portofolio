@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowDownRight, MapPin, Sparkles, User } from 'lucide-react';
+import { ArrowDownRight, MapPin, User } from 'lucide-react';
 import { PROFILE } from '../data/portfolioData';
 
 interface HeroSectionProps {
@@ -13,7 +13,7 @@ export function HeroSection({ onViewProjects, onContact }: HeroSectionProps) {
   return (
     <section
       id="top"
-      className="relative overflow-hidden border-b border-zinc-900 bg-[#090909]"
+      className="fullpage-section relative flex min-h-svh flex-col justify-between overflow-hidden border-b border-zinc-900 bg-[#090909] pt-16 lg:h-svh"
     >
       {/* Subtle crimson stage illumination behind the portrait */}
       <div
@@ -21,7 +21,7 @@ export function HeroSection({ onViewProjects, onContact }: HeroSectionProps) {
         aria-hidden="true"
       />
 
-      <div className="relative w-full px-5 pt-6 pb-12 sm:px-8 sm:pt-8 sm:pb-16 lg:px-12 lg:pt-10 lg:pb-0 xl:px-16">
+      <div className="relative flex w-full flex-1 flex-col justify-between px-5 pt-5 pb-10 sm:px-8 sm:pt-6 sm:pb-12 lg:px-12 lg:pt-6 lg:pb-0 xl:px-16">
         {/* Subtle top editorial metadata row matching the reference poster */}
         <div className="flex flex-wrap items-center justify-between gap-4 text-[11px] font-medium tracking-[0.12em] text-zinc-400 uppercase">
           <div className="flex items-center gap-3">
@@ -31,28 +31,27 @@ export function HeroSection({ onViewProjects, onContact }: HeroSectionProps) {
             </span>
             <span>{PROFILE.topLeftRoles[1]}</span>
           </div>
-          <div className="flex items-center gap-2 text-zinc-300">
+          <div className="text-zinc-300">
             <span>{PROFILE.availabilityText}</span>
-            <Sparkles className="h-3.5 w-3.5 text-[#EF4444]" aria-hidden="true" />
           </div>
         </div>
 
         {/* Main Hero Stage */}
-        <div className="relative mt-5 lg:mt-4">
+        <div className="relative mt-4 flex flex-1 flex-col justify-end lg:mt-2">
           {/* Oversized display wordmark backdrop */}
           <div
-            className="pointer-events-none absolute inset-x-0 top-0 z-0 flex justify-center overflow-hidden select-none"
+            className="pointer-events-none absolute inset-x-0 top-0 z-0 flex justify-center overflow-hidden select-none lg:top-2"
             aria-hidden="true"
           >
-            <p className="hero-wordmark font-display text-[clamp(5.2rem,20.5vw,22rem)] leading-[0.82] font-bold tracking-[-0.02em] whitespace-nowrap uppercase opacity-95">
+            <p className="hero-wordmark font-display text-[clamp(5.2rem,20vw,21rem)] leading-[0.82] font-bold tracking-[-0.02em] whitespace-nowrap uppercase opacity-95">
               PORTFOLIO
             </p>
           </div>
 
           {/* 3-Column Editorial Foreground Grid */}
-          <div className="relative z-10 grid grid-cols-1 items-end gap-8 pt-10 sm:pt-12 lg:grid-cols-12 lg:gap-4 lg:pt-8">
+          <div className="relative z-10 grid grid-cols-1 items-end gap-8 pt-10 sm:pt-12 lg:grid-cols-12 lg:gap-4 lg:pt-6">
             {/* Left Column: Script Greeting, Name, Role, Bio, Location */}
-            <div className="editorial-reveal relative z-20 order-2 lg:order-1 lg:col-span-4 lg:pb-14">
+            <div className="editorial-reveal relative z-20 order-2 lg:order-1 lg:col-span-4 lg:pb-10 xl:pb-14">
               <p className="font-script text-4xl leading-none font-semibold text-zinc-100 sm:text-[42px]">
                 {PROFILE.greeting}
               </p>
@@ -122,7 +121,7 @@ export function HeroSection({ onViewProjects, onContact }: HeroSectionProps) {
                       alt={PROFILE.portraitAlt}
                       referrerPolicy="no-referrer"
                       onError={() => setPortraitFailed(true)}
-                      className="relative z-10 mx-auto block h-auto w-full object-contain object-bottom drop-shadow-[0_24px_48px_rgba(0,0,0,0.75)] lg:max-h-[620px] lg:w-auto"
+                      className="relative z-10 mx-auto block h-auto w-full object-contain object-bottom drop-shadow-[0_24px_48px_rgba(0,0,0,0.75)] lg:max-h-[calc(100svh-9rem)] lg:w-auto"
                     />
                     {/* Seamless obsidian floor melt along bottom edge of jacket */}
                     <div
@@ -135,12 +134,9 @@ export function HeroSection({ onViewProjects, onContact }: HeroSectionProps) {
             </div>
 
             {/* Right Column: Tagline & Factual KPI Stack */}
-            <div className="editorial-reveal-delay-2 relative z-20 order-3 flex flex-col justify-between gap-8 lg:col-span-3 lg:pb-14">
-              <div className="flex items-start gap-3 border-b border-zinc-800/80 pb-6 lg:border-b-0 lg:pb-0">
-                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-zinc-700 bg-black/50">
-                  <Sparkles className="h-4 w-4 text-[#EF4444]" aria-hidden="true" />
-                </div>
-                <p className="max-w-[200px] text-xs leading-relaxed text-zinc-300">
+            <div className="editorial-reveal-delay-2 relative z-20 order-3 flex flex-col justify-between gap-6 lg:col-span-3 lg:pb-10 xl:pb-14">
+              <div className="border-b border-zinc-800/80 pb-6 lg:border-b-0 lg:pb-0">
+                <p className="max-w-[220px] text-xs leading-relaxed text-zinc-300">
                   {PROFILE.sideNote}
                 </p>
               </div>
