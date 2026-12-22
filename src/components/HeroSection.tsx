@@ -13,7 +13,7 @@ export function HeroSection({ onViewProjects, onContact }: HeroSectionProps) {
   return (
     <section
       id="top"
-      className="fullpage-section relative flex min-h-svh flex-col justify-between overflow-hidden border-b border-zinc-900 bg-[#090909] pt-16 lg:h-svh"
+      className="fullpage-section relative flex min-h-svh flex-col justify-between overflow-hidden border-b border-zinc-900 bg-[#090909] pt-16"
     >
       {/* Crimson stage illumination behind the portrait */}
       <div
@@ -117,7 +117,7 @@ export function HeroSection({ onViewProjects, onContact }: HeroSectionProps) {
                 ) : (
                   <div className="relative w-full">
                     <img
-                      fetchPriority="high" src={PROFILE.portraitUrl}
+                      src={PROFILE.portraitUrl}
                       alt={PROFILE.portraitAlt}
                       width={863}
                       height={1024}

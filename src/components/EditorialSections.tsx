@@ -26,7 +26,7 @@ export function LeadProjectSection({ onSelectProject, onReferenceProject }: Work
   return (
     <section
       id="work"
-      className="fullpage-section flex min-h-svh flex-col justify-center overflow-hidden border-b border-zinc-900 bg-[#0D0D0D] pt-24 pb-16 lg:h-svh lg:pt-16 lg:pb-6"
+      className="fullpage-section flex min-h-svh flex-col justify-center overflow-hidden border-b border-zinc-900 bg-[#0D0D0D] pt-24 pb-16 lg:pt-16 lg:pb-6"
     >
       <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-14 xl:px-16">
         <div className="flex flex-col justify-between gap-3 border-b border-zinc-800/90 pb-4 md:flex-row md:items-end">
@@ -97,7 +97,7 @@ export function LeadProjectSection({ onSelectProject, onReferenceProject }: Work
                 onClick={() => onSelectProject(lead)}
                 className="inline-flex min-h-[40px] cursor-pointer items-center rounded-sm border border-zinc-700 px-4 py-2 text-sm font-medium text-zinc-200 transition-colors hover:border-zinc-500 hover:text-white"
               >
-                Inspect details
+                View details
               </button>
 
               <button
@@ -105,7 +105,7 @@ export function LeadProjectSection({ onSelectProject, onReferenceProject }: Work
                 onClick={() => onReferenceProject(lead)}
                 className="inline-flex min-h-[40px] cursor-pointer items-center text-sm font-medium text-zinc-300 underline decoration-zinc-600 underline-offset-6 transition-colors hover:text-white hover:decoration-[#DC2626]"
               >
-                Ask about similar
+                Discuss a similar project
               </button>
             </div>
           </div>
@@ -116,122 +116,79 @@ export function LeadProjectSection({ onSelectProject, onReferenceProject }: Work
 }
 
 const CATEGORY_FILTERS: Array<'All' | ProjectCategory> = [
-  'All',
-  'Web App',
-  'Agri-Tech',
-  'AI & 3D',
-  'Analytics',
-  'Portal',
-  'Web Studio',
+  'All', ...new Set(PROJECTS.map(project => project.category)),
 ];
 
-/**
- * Slide 3: Clean index directory of remaining live projects (previews open inside Details modal).
- */
 export function SelectedWorkSection({ onSelectProject, onReferenceProject }: WorkSectionProps) {
   const [category, setCategory] = useState<'All' | ProjectCategory>('All');
-
-  const listedProjects =
-    category === 'All'
-      ? PROJECTS.slice(1)
-      : PROJECTS.filter((project) => project.category === category);
+  const [selection, setSelection] = useState(PROJECTS[1] ?? PROJECTS[0]);
+  const listed = PROJECTS.filter(project => category === 'All' || project.category === category);
+  const current = listed.includes(selection) ? selection : listed[0];
 
   return (
-    <section
-      id="more-work"
-      className="fullpage-section flex min-h-svh flex-col justify-center overflow-hidden border-b border-zinc-900 bg-[#090909] pt-24 pb-16 lg:h-svh lg:pt-16 lg:pb-6"
-    >
+    <section id="more-work" className="fullpage-section flex min-h-svh flex-col justify-center border-b border-zinc-900 bg-[#090909] pt-24 pb-16">
       <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-14 xl:px-16">
-        <div className="flex flex-col justify-between gap-4 border-b border-zinc-800/90 pb-4 lg:flex-row lg:items-end">
-          <div>
-            <h2 className="font-display text-[clamp(2rem,4vw,2.75rem)] leading-none font-bold tracking-tight text-white">
-              More live projects
-            </h2>
-            <p className="mt-1.5 max-w-xl text-sm text-zinc-400">
-              Select Details on any project below to inspect its live interface preview and scope.
-            </p>
-          </div>
-
-          <div
-            role="tablist"
-            aria-label="Filter projects by category"
-            className="flex flex-wrap gap-1.5"
-          >
-            {CATEGORY_FILTERS.map((item) => (
-              <button
-                key={item}
-                type="button"
-                role="tab"
-                aria-selected={category === item}
+        <div className="mb-7 flex flex-wrap items-end justify-between gap-5">
+          <h2 className="font-display text-4xl font-bold text-white lg:text-[44px]">
+            Project index <sup className="align-top font-sans text-sm text-red-500">{String(listed.length).padStart(2,'0')}</sup>
+          </h2>
+          <div className="flex flex-wrap gap-1" role="group" aria-label="Filter projects">
+            {CATEGORY_FILTERS.map(item => (
+              <button type="button" key={item} aria-pressed={item === category}
                 onClick={() => setCategory(item)}
-                className={`min-h-[34px] cursor-pointer rounded-sm border px-2.5 py-1 text-xs font-medium transition-colors ${
-                  category === item
-                    ? 'border-[#DC2626] bg-[#DC2626] text-white'
-                    : 'border-zinc-800 bg-transparent text-zinc-400 hover:border-zinc-600 hover:text-zinc-200'
-                }`}
-              >
+                className="min-h-10 cursor-pointer border-b-2 border-transparent px-3 text-xs font-semibold text-zinc-400 hover:text-white aria-pressed:border-red-500 aria-pressed:text-white">
                 {item}
               </button>
             ))}
           </div>
         </div>
-
-        <div className="mt-2 divide-y divide-zinc-800/90 border-b border-zinc-800/90">
-          {listedProjects.map((project) => (
-            <article
-              key={project.id}
-              className="grid grid-cols-1 items-center gap-3 py-3.5 lg:grid-cols-12 lg:gap-4"
-            >
-              <div className="min-w-0 lg:col-span-4">
-                <button
-                  type="button"
-                  onClick={() => onSelectProject(project)}
-                  className="font-display cursor-pointer text-left text-xl leading-tight font-bold text-white transition-colors hover:text-[#EF4444] sm:text-2xl"
-                >
-                  {project.title}
+        <div className="grid gap-x-12 lg:grid-cols-[5fr_6fr]">
+          {listed.map(project => {
+            const selected = current.id === project.id;
+            return (
+              <div key={project.id} className="border-t border-zinc-800 last:border-b lg:col-start-1">
+                <button type="button" aria-pressed={selected}
+                  onClick={() => setSelection(project)}
+                  className="group flex min-h-16 w-full cursor-pointer items-center gap-4 py-4 text-left text-zinc-400 hover:text-white aria-pressed:text-white">
+                  <span className="font-mono text-xs group-aria-pressed:text-red-500">
+                    {String(PROJECTS.indexOf(project) + 1).padStart(2, '0')}
+                  </span>
+                  <span className="font-display flex-1 text-xl font-semibold sm:text-2xl">{project.title}</span>
+                  <span className="text-xs text-zinc-400">{project.category}</span>
+                  <span aria-hidden="true" className="text-red-500">{selected ? '●' : '·'}</span>
                 </button>
-                <p className="mt-0.5 truncate text-xs text-zinc-400">{project.subtitle}</p>
+                {selected && (
+                  <article className="pb-6 lg:hidden" aria-label={project.title}>
+                    <ProjectPanel project={project} onSelectProject={onSelectProject} onReferenceProject={onReferenceProject} />
+                  </article>
+                )}
               </div>
-
-              <div className="min-w-0 lg:col-span-3">
-                <p className="truncate text-xs font-medium text-[#EF4444]">{project.category}</p>
-                <p className="mt-0.5 truncate text-xs text-zinc-300">{project.role}</p>
-              </div>
-
-              <div className="min-w-0 lg:col-span-2">
-                <p className="truncate text-xs text-zinc-400">{project.domain}</p>
-              </div>
-
-              <div className="flex flex-wrap items-center gap-2.5 lg:col-span-3 lg:justify-end">
-                <button
-                  type="button"
-                  onClick={() => onSelectProject(project)}
-                  className="inline-flex min-h-[34px] cursor-pointer items-center rounded-sm border border-zinc-700 bg-[#121214] px-3 py-1 text-xs font-medium text-zinc-100 transition-colors hover:border-[#DC2626] hover:text-white"
-                >
-                  Details &amp; preview
-                </button>
-                <button
-                  type="button"
-                  onClick={() => onReferenceProject(project)}
-                  className="inline-flex min-h-[34px] cursor-pointer items-center px-1 text-xs text-zinc-300 underline decoration-zinc-600 underline-offset-4 transition-colors hover:text-white"
-                >
-                  Draft
-                </button>
-                <a
-                  href={project.liveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-[34px] items-center gap-1.5 rounded-sm bg-[#DC2626] px-3 py-1 text-xs font-medium text-white transition-colors hover:bg-[#B91C1C]"
-                >
-                  <span>Live</span>
-                  <ExternalLink className="h-3 w-3" aria-hidden="true" />
-                </a>
-              </div>
-            </article>
-          ))}
+            );
+          })}
+          <article className="hidden lg:col-start-2 lg:row-start-1 lg:block" style={{gridRowEnd: 'span ' + listed.length}} aria-live="polite" aria-label={current.title}>
+            <ProjectPanel key={current.id} project={current} onSelectProject={onSelectProject} onReferenceProject={onReferenceProject} />
+          </article>
         </div>
       </div>
     </section>
+  );
+}
+
+function ProjectPanel({ project, onSelectProject, onReferenceProject }: WorkSectionProps & { project: ProjectItem }) {
+  return (
+    <div className="editorial-reveal">
+      <button type="button" onClick={() => onSelectProject(project)} aria-label={'View details for ' + project.title}
+        className="group block w-full cursor-pointer border border-zinc-800 hover:border-zinc-600">
+        <ProjectPreview project={project} />
+      </button>
+      <h3 className="mt-4 text-base font-semibold text-white">{project.subtitle}</h3>
+      <p className="mt-1 text-sm leading-relaxed text-zinc-400">{project.summary}</p>
+      <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
+        <button type="button" className="min-h-11 cursor-pointer rounded-sm bg-red-600 px-4 font-semibold text-white hover:bg-red-700" onClick={() => onSelectProject(project)}>View details</button>
+        <a className="inline-flex min-h-11 items-center gap-2 hover:underline" href={project.liveUrl} target="_blank" rel="noopener noreferrer">Live site <ExternalLink size={14} aria-hidden="true" /></a>
+        <button type="button" className="min-h-11 cursor-pointer text-zinc-300 underline underline-offset-4 hover:text-white" onClick={() => onReferenceProject(project)}>Discuss a similar project</button>
+      </div>
+    </div>
   );
 }
 
@@ -250,7 +207,7 @@ export function SkillsAndEducationSection() {
   return (
     <section
       id="capabilities"
-      className="fullpage-section flex min-h-svh flex-col justify-center overflow-hidden border-b border-zinc-900 bg-[#0D0D0D] pt-24 pb-16 lg:h-svh lg:pt-16 lg:pb-6"
+      className="fullpage-section flex min-h-svh flex-col justify-center overflow-hidden border-b border-zinc-900 bg-[#0D0D0D] pt-24 pb-16 lg:pt-16 lg:pb-6"
     >
       <div className="mx-auto grid w-full max-w-7xl grid-cols-1 gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:gap-12 lg:px-14 xl:px-16">
         {/* Left: Skills & Craft */}
@@ -382,7 +339,7 @@ export function ExperienceAndFocusSection({ onStartDraft }: ExperienceAndFocusPr
   return (
     <section
       id="experience"
-      className="fullpage-section flex min-h-svh flex-col overflow-hidden border-b border-zinc-900 bg-[#090909] pt-16 lg:h-svh"
+      className="fullpage-section flex min-h-svh flex-col overflow-hidden border-b border-zinc-900 bg-[#090909] pt-16"
     >
       <div className="grid w-full flex-1 grid-cols-1 lg:grid-cols-12">
         {/* Left: Experience & Campus Leadership */}
