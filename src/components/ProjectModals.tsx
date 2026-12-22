@@ -28,11 +28,26 @@ export function ProjectDetailModal({
 
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
-    closeButtonRef.current?.focus();
+    const dialog = closeButtonRef.current?.closest('[role="dialog"]');
+    if (closeButtonRef.current?.parentElement?.parentElement) {
+      closeButtonRef.current.parentElement.parentElement.scrollTop = 0;
+    }
+    closeButtonRef.current?.focus({ preventScroll: true });
 
     const currentIndex = PROJECTS.findIndex((item) => item.id === project.id);
 
     const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Tab' && dialog) {
+        const controls = dialog.querySelectorAll<HTMLElement>('button:not(:disabled), a[href]');
+        const first = controls[0];
+        const last = controls[controls.length - 1];
+        if (!dialog.contains(document.activeElement) ||
+            document.activeElement === (event.shiftKey ? first : last)) {
+          event.preventDefault();
+          (event.shiftKey ? last : first)?.focus();
+        }
+        return;
+      }
       if (event.key === 'Escape') {
         onClose();
       } else if (event.key === 'ArrowRight' && currentIndex !== -1) {
@@ -51,7 +66,7 @@ export function ProjectDetailModal({
 
   useEffect(() => {
     if (project === null && previousFocusRef.current) {
-      previousFocusRef.current.focus();
+      previousFocusRef.current.focus({ preventScroll: true });
       previousFocusRef.current = null;
     }
   }, [project]);
@@ -122,7 +137,7 @@ export function ProjectDetailModal({
           <p className="mt-5 text-base leading-relaxed text-zinc-300">{project.overview}</p>
 
           <div className="mt-6 border-t border-zinc-800 pt-5">
-            <h3 className="text-sm font-semibold text-white">What was built</h3>
+            <h3 className="text-sm font-semibold text-white">Project scope</h3>
             <ul className="mt-3 space-y-2.5">
               {project.highlights.map((item) => (
                 <li key={item} className="flex items-start gap-3 text-sm leading-relaxed text-zinc-300">
@@ -145,7 +160,7 @@ export function ProjectDetailModal({
               }}
               className="inline-flex min-h-[40px] cursor-pointer items-center text-sm font-medium text-zinc-200 underline decoration-zinc-600 underline-offset-6 transition-colors hover:text-white hover:decoration-[#DC2626]"
             >
-              Reference {project.title} in email draft
+              Discuss {project.title}
             </button>
 
             <div className="flex items-center gap-2">

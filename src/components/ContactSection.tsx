@@ -21,13 +21,13 @@ interface FormErrors {
 
 /**
  * Slide 6: Direct Contact Channels + Honest Editable Email Draft + Closing Footer Bar
- * Sized cleanly to 100svh on desktop for smooth mandatory full-page scroll.
  */
 export function ContactSection({
   referencedProject,
   onClearReferencedProject,
   onNotify,
 }: ContactSectionProps) {
+  const [budget, setBudget] = useState('');
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [topic, setTopic] = useState<InquiryTopic>(INQUIRY_TOPICS[0]);
@@ -80,6 +80,7 @@ export function ContactSection({
   };
 
   const handleClear = () => {
+    setBudget('');
     setName('');
     setEmail('');
     setTopic(INQUIRY_TOPICS[0]);
@@ -100,6 +101,7 @@ export function ContactSection({
       ? `Referenced project: ${referencedProject.title} (${referencedProject.domain})`
       : null,
     `Project type: ${topic}`,
+    budget ? `Budget: ${budget}` : null,
     '',
     message.trim(),
     '',
@@ -115,6 +117,11 @@ export function ContactSection({
     subjectLine
   )}&body=${encodeURIComponent(draftBody)}`;
 
+  const greeting = referencedProject
+    ? 'Halo Daniel, saya tertarik dengan proyek ' + referencedProject.title + ' dan ingin mendiskusikan proyek serupa.'
+    : 'Halo Daniel, saya ingin berdiskusi tentang proyek baru.';
+  const chatUrl = PROFILE.whatsappHref + '?text=' + encodeURIComponent(greeting);
+
   const contactItems = [
     {
       key: 'email',
@@ -127,7 +134,7 @@ export function ContactSection({
       key: 'phone',
       label: 'Phone / WhatsApp',
       value: PROFILE.phoneDisplay,
-      href: PROFILE.whatsappHref,
+      href: chatUrl,
       external: true,
     },
     {
@@ -149,7 +156,7 @@ export function ContactSection({
   return (
     <footer
       id="contact"
-      className="fullpage-section flex min-h-svh flex-col justify-between overflow-hidden bg-[#090909] pt-16 lg:h-svh"
+      className="fullpage-section flex min-h-svh flex-col justify-between overflow-hidden bg-[#090909] pt-16"
     >
       <div className="mx-auto flex w-full max-w-7xl flex-1 items-center px-5 py-12 sm:px-8 lg:px-14 lg:py-6 xl:px-16">
         <div className="grid w-full grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start lg:gap-12">
@@ -159,9 +166,13 @@ export function ContactSection({
               Contact
             </h2>
             <p className="mt-2.5 max-w-md text-sm leading-relaxed text-zinc-400">
-              {PROFILE.availability} Reach out directly or prepare an editable email draft on the
-              right.
+              {PROFILE.availability}
             </p>
+            <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
+              <a id="project-chat" className="inline-flex min-h-11 items-center rounded-sm bg-red-600 px-5 font-semibold text-white hover:bg-red-700" href={chatUrl} target="_blank" rel="noopener noreferrer">Chat on WhatsApp ↗</a>
+              <a className="py-3 underline underline-offset-4" href="https://github.com/danakm564-collab" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            </div>
+            {referencedProject && <p className="mt-2 text-xs text-zinc-400">Your WhatsApp message will mention {referencedProject.title}.</p>}
 
             <ul className="mt-6 divide-y divide-zinc-800/90 border-t border-b border-zinc-800/90">
               {contactItems.map((item) => {
@@ -376,6 +387,13 @@ export function ContactSection({
                 </div>
 
                 <div className="sm:col-span-2">
+                  <label className="mb-4 block text-xs font-medium text-zinc-200">
+                    Estimated budget (optional)
+                    <select className="mt-1.5 block min-h-11 w-full rounded-sm border border-zinc-800 bg-[#111113] px-3 text-sm" value={budget} onChange={event => setBudget(event.target.value)}>
+                      <option value="">Open to discussion</option>
+                      {['Under Rp1 million', 'Rp1–5 million', 'Rp5–10 million', 'Over Rp10 million'].map(range => <option key={range}>{range}</option>)}
+                    </select>
+                  </label>
                   <label
                     htmlFor="contact-message"
                     className="block text-xs font-medium text-zinc-200"
@@ -423,7 +441,7 @@ export function ContactSection({
         </div>
       </div>
 
-      {/* Integrated bottom copyright bar inside Slide 6 so snap never bounces */}
+      {/* Contact footer */}
       <div className="border-t border-zinc-900 bg-[#060606]">
         <div className="mx-auto flex w-full max-w-7xl flex-col items-start justify-between gap-2 px-5 py-3.5 text-xs text-zinc-400 sm:flex-row sm:items-center sm:px-8 lg:px-14 xl:px-16">
           <p>

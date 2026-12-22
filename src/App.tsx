@@ -10,20 +10,33 @@ import {
 import { HeroSection } from './components/HeroSection';
 import { Navbar } from './components/Navbar';
 import { ProjectDetailModal } from './components/ProjectModals';
-import type { ProjectItem } from './data/portfolioData';
+import { PROJECTS, type ProjectItem } from './data/portfolioData';
 
 const FULLPAGE_SLIDES = [
   { id: 'top', label: 'Hero', navId: '' },
   { id: 'work', label: 'Featured Work', navId: 'work' },
-  { id: 'more-work', label: 'More Projects', navId: 'work' },
+  { id: 'more-work', label: 'Project index', navId: 'work' },
   { id: 'capabilities', label: 'Skills & Education', navId: 'capabilities' },
   { id: 'experience', label: 'Experience & Focus', navId: 'experience' },
   { id: 'contact', label: 'Contact', navId: 'contact' },
 ] as const;
 
+function linkedProject() {
+  const id = new URLSearchParams(window.location.search).get('project');
+  return PROJECTS.find(item => item.id === id) ?? null;
+}
+
 export default function App() {
   const [activeSlide, setActiveSlide] = useState<string>('top');
-  const [activeProject, setActiveProject] = useState<ProjectItem | null>(null);
+  const [activeProject, setActiveProject] = useState<ProjectItem | null>(linkedProject);
+  const selectProject = useCallback((project: ProjectItem | null) => {
+    const url = new URL(window.location.href);
+    if (project) url.searchParams.set('project', project.id);
+    else url.searchParams.delete('project');
+    window.history.replaceState(window.history.state, '', url);
+    setActiveProject(project);
+  }, []);
+  const closeProject = useCallback(() => selectProject(null), [selectProject]);
   const [referencedProject, setReferencedProject] = useState<ProjectItem | null>(null);
   const [toast, setToast] = useState<string | null>(null);
 
@@ -61,15 +74,18 @@ export default function App() {
   const handleNavigate = useCallback((sectionId: string) => {
     const element = document.getElementById(sectionId);
     if (element) {
-      element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      element.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'start' });
     }
   }, []);
 
   const handleReferenceProject = useCallback(
     (project: ProjectItem) => {
       setReferencedProject(project);
-      handleNavigate('contact');
-      showToast(`${project.title} added to your email draft`);
+      requestAnimationFrame(() => {
+        handleNavigate('contact');
+        document.getElementById('project-chat')?.focus({ preventScroll: true });
+      });
+      showToast(`${project.title} selected for your inquiry`);
     },
     [handleNavigate, showToast]
   );
@@ -86,11 +102,11 @@ export default function App() {
           onContact={() => handleNavigate('contact')}
         />
         <LeadProjectSection
-          onSelectProject={setActiveProject}
+          onSelectProject={selectProject}
           onReferenceProject={handleReferenceProject}
         />
         <SelectedWorkSection
-          onSelectProject={setActiveProject}
+          onSelectProject={selectProject}
           onReferenceProject={handleReferenceProject}
         />
         <SkillsAndEducationSection />
@@ -133,8 +149,8 @@ export default function App() {
 
       <ProjectDetailModal
         project={activeProject}
-        onClose={() => setActiveProject(null)}
-        onSelectProject={setActiveProject}
+        onClose={closeProject}
+        onSelectProject={selectProject}
         onReferenceProject={handleReferenceProject}
       />
 
