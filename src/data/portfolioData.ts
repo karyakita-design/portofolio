@@ -7,8 +7,8 @@ export type ProjectCategory =
   | 'Analytics';
 
 export type InquiryTopic =
-  | 'Website Development'
-  | 'App Development'
+  | 'Website Integration'
+  | 'App Integration'
   | 'Graphic Design'
   | 'Agri-Tech Collaboration'
   | 'General Inquiry';
@@ -58,10 +58,10 @@ export const PROFILE = {
   displayLast: 'AKMAL',
   greeting: "Hello, I'm",
   signature: 'Daniel',
-  topLeftRoles: ['WEB & APP DEVELOPER', 'GRAPHIC DESIGNER'],
+  topLeftRoles: ['WEB & APP INTEGRATION', 'GRAPHIC DESIGNER'],
   availabilityText: 'OPEN FOR COLLABORATION',
-  roleHeadline: 'WEB & APP DEVELOPER, GRAPHIC DESIGNER & AGRICULTURE STUDENT',
-  bio: 'I am an active Agriculture student at Universitas Jember with hands-on skills in web development, app building, graphic design, and visual art. Alongside leading campus organizations and committees, I enjoy crafting creative digital solutions with real-world impact—including innovation in agriculture.',
+  roleHeadline: 'Frontend, Backend & API Integration',
+  bio: 'I connect interfaces, backend services and APIs to make web apps work together. My projects span KaryaKita’s design catalog, campus portals and smart farming.',
   sideNote: 'Blending digital craft, visual art, and agricultural insight.',
   metrics: [
     { value: '7+', label: 'Live Websites & Apps' },
@@ -95,7 +95,7 @@ export const PROJECTS: ProjectItem[] = [
     subtitle: 'Web Design Studio & Catalog',
     category: 'Web Studio',
     status: 'Live website',
-    role: 'Web Developer & Visual Designer',
+    role: 'Web Integrator & Visual Designer',
     domain: 'karyakita.keismartfarm.my.id',
     liveUrl: 'https://karyakita.keismartfarm.my.id/',
     previewUrl: '/assets/projects/karyakita.jpg',
@@ -105,11 +105,11 @@ export const PROJECTS: ProjectItem[] = [
     overview:
       'KaryaKita brings web development and visual design together in one storefront where businesses in Indonesia can explore 17+ modern website designs across 8 categories before commissioning a custom build.',
     highlights: [
-      'Designed and built the complete KaryaKita storefront and dashboard from concept to deployment.',
+      'Connected the KaryaKita storefront and dashboard in a single design catalog.',
       'Organized 17+ interactive website previews spanning 8 business categories.',
       'Structured clear pricing tiers and project onboarding flow for local and growing businesses.',
     ],
-    inquiryTopic: 'Website Development',
+    inquiryTopic: 'Website Integration',
   },
   {
     id: 'hmi-komperta-jember',
@@ -117,7 +117,7 @@ export const PROJECTS: ProjectItem[] = [
     subtitle: 'Official Organization Portal',
     category: 'Portal',
     status: 'Live portal',
-    role: 'Web Developer',
+    role: 'Web Integrator',
     domain: 'hmikompertajember.cure.my.id',
     liveUrl: 'https://hmikompertajember.cure.my.id/',
     previewUrl: '/assets/projects/hmi-komperta.jpg',
@@ -127,11 +127,11 @@ export const PROJECTS: ProjectItem[] = [
     overview:
       'Built to centralize chapter operations for HMI Komisariat Pertanian at Universitas Jember—bringing together online cadre registration, member/admin dashboards, digital literacy collections, book lending, campus news, and LK-1 information.',
     highlights: [
-      'Built online cadre registration alongside member and admin dashboards.',
+      'Connected registration with member and admin dashboards.',
       'Added a digital literacy library, book lending workflow, and chapter news hub.',
       'Organized dedicated LK-1 program details tailored to student chapter workflows.',
     ],
-    inquiryTopic: 'Website Development',
+    inquiryTopic: 'Website Integration',
   },
   {
     id: 'private-share',
@@ -139,7 +139,7 @@ export const PROJECTS: ProjectItem[] = [
     subtitle: 'Temporary Private File Sharing',
     category: 'Web App',
     status: 'Live web app',
-    role: 'Web & App Developer',
+    role: 'Web & App Integrator',
     domain: 'private-share.cure.my.id',
     liveUrl: 'https://private-share.cure.my.id/',
     previewUrl: '/assets/projects/private-share.jpg',
@@ -153,7 +153,7 @@ export const PROJECTS: ProjectItem[] = [
       'Supports drag-and-drop multi-file transfers up to 500 MB per room.',
       'Automatic room cleanup timer and one-click manual room deletion for privacy.',
     ],
-    inquiryTopic: 'App Development',
+    inquiryTopic: 'App Integration',
   },
   {
     id: 'virtual-office',
@@ -161,7 +161,7 @@ export const PROJECTS: ProjectItem[] = [
     subtitle: '3D Interactive AI Workspace',
     category: 'AI & 3D',
     status: 'Live web app',
-    role: 'Web & App Developer',
+    role: 'Web & App Integrator',
     domain: 'web-danakm564.vercel.app/office',
     liveUrl: 'https://web-danakm564.vercel.app/office',
     previewUrl: '/assets/projects/virtual-office.jpg',
@@ -175,7 +175,7 @@ export const PROJECTS: ProjectItem[] = [
       'Includes fullscreen mode and a lightweight 2D fallback for lower-powered devices.',
       'Integrated navigation for tasks, AI staff directories, and business settings.',
     ],
-    inquiryTopic: 'App Development',
+    inquiryTopic: 'App Integration',
   },
   {
     id: 'myself',
@@ -183,7 +183,7 @@ export const PROJECTS: ProjectItem[] = [
     subtitle: 'Personal Planning & Focus Workspace',
     category: 'Web App',
     status: 'Live web app',
-    role: 'Web & App Developer',
+    role: 'Web & App Integrator',
     domain: 'mylife-eosin-kappa.vercel.app',
     liveUrl: 'https://mylife-eosin-kappa.vercel.app/',
     previewUrl: '/assets/projects/myself.png',
@@ -197,7 +197,7 @@ export const PROJECTS: ProjectItem[] = [
       'Built-in personal journal and live focus timer anchored directly in the workspace.',
       'Weekly completion summary and interactive monthly calendar with daily agenda.',
     ],
-    inquiryTopic: 'App Development',
+    inquiryTopic: 'App Integration',
   },
   {
     id: 'keismartfarm',
@@ -205,7 +205,7 @@ export const PROJECTS: ProjectItem[] = [
     subtitle: 'Smart Agriculture IoT Dashboard',
     category: 'Agri-Tech',
     status: 'Live web app',
-    role: 'Agri-Tech & Web Developer',
+    role: 'Agri-Tech & Web Integrator',
     domain: 'smartfarm-sable-six.vercel.app',
     liveUrl: 'https://smartfarm-sable-six.vercel.app/',
     previewUrl: '/assets/projects/smartfarm.jpg',
@@ -227,7 +227,7 @@ export const PROJECTS: ProjectItem[] = [
     subtitle: 'Quantitative Market Analysis Terminal',
     category: 'Analytics',
     status: 'Live web app',
-    role: 'Web & App Developer',
+    role: 'Web & App Integrator',
     domain: 'cmtaquant.cure.my.id',
     liveUrl: 'https://cmtaquant.cure.my.id/',
     previewUrl: '/assets/projects/cmta-quant.jpg',
@@ -241,7 +241,7 @@ export const PROJECTS: ProjectItem[] = [
       'Non-AI conviction engine paired with 5-stage AI analysis and order-flow context.',
       'Walk-forward backtesting and multi-timeframe chart tools in a single workspace.',
     ],
-    inquiryTopic: 'App Development',
+    inquiryTopic: 'App Integration',
   },
 ];
 
@@ -315,9 +315,9 @@ export const EXPERIENCES: ExperienceItem[] = [
 export const SKILL_GROUPS: SkillGroup[] = [
   {
     id: 'tech',
-    label: 'Web & App',
-    summary: 'Building responsive websites, web apps, and practical digital products.',
-    items: ['Web Development', 'App Development', 'Digital Products'],
+    label: 'Integration',
+    summary: 'I connect the forms and dashboards people use to the services that supply their data.',
+    items: ['Frontend Integration', 'Backend Integration', 'API Integration'],
   },
   {
     id: 'design',
@@ -340,7 +340,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
 ];
 
 export const FOCUS_AREAS = [
-  'Web & App Development',
+  'Web & API Integration',
   'Digital Technology',
   'Graphic Design',
   'Visual Art',
@@ -349,8 +349,8 @@ export const FOCUS_AREAS = [
 ] as const;
 
 export const INQUIRY_TOPICS: readonly InquiryTopic[] = [
-  'Website Development',
-  'App Development',
+  'Website Integration',
+  'App Integration',
   'Graphic Design',
   'Agri-Tech Collaboration',
   'General Inquiry',

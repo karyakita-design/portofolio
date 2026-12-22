@@ -100,7 +100,7 @@ export function HeroSection({ onViewProjects, onContact }: HeroSectionProps) {
 
             {/* Center Column: Studio-Graded Cutout Portrait Overlapping PORTFOLIO Text */}
             <div className="editorial-reveal-delay-1 order-1 flex justify-center lg:order-2 lg:col-span-5 lg:items-end">
-              <div className="relative flex w-full max-w-[420px] items-end justify-center sm:max-w-[490px] lg:-mx-[8%] lg:w-[116%] lg:max-w-none">
+              <div className="relative flex w-full max-w-[min(76vw,360px)] items-end justify-center sm:max-w-[490px] lg:-mx-[8%] lg:w-[116%] lg:max-w-none">
                 {/* Soft crimson backlight bloom aligned with the photo's rim light */}
                 <div
                   className="pointer-events-none absolute inset-x-10 top-10 bottom-12 rounded-full bg-[radial-gradient(circle_at_38%_42%,rgba(220,38,38,0.32),transparent_66%)] blur-2xl"
@@ -117,7 +117,7 @@ export function HeroSection({ onViewProjects, onContact }: HeroSectionProps) {
                 ) : (
                   <div className="relative w-full">
                     <img
-                      src={PROFILE.portraitUrl}
+                      fetchPriority="high" src={PROFILE.portraitUrl}
                       alt={PROFILE.portraitAlt}
                       width={863}
                       height={1024}

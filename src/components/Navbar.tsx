@@ -4,8 +4,8 @@ import { PROFILE } from '../data/portfolioData';
 
 const NAV_LINKS = [
   { id: 'work', label: 'Projects' },
-  { id: 'experience', label: 'Experience' },
   { id: 'capabilities', label: 'Skills' },
+  { id: 'experience', label: 'Experience' },
   { id: 'contact', label: 'Contact' },
 ] as const;
 

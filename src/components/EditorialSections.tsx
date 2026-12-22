@@ -261,7 +261,7 @@ export function SkillsAndEducationSection() {
                 Skills &amp; craft
               </h2>
               <p className="mt-1.5 text-sm text-zinc-400">
-                Web &amp; app engineering paired with graphic design, art, and leadership.
+                How I connect services, design interfaces and coordinate teams.
               </p>
             </div>
           </div>
@@ -349,8 +349,8 @@ export function SkillsAndEducationSection() {
             </p>
           </div>
 
-          <ol className="mt-6 divide-y divide-zinc-800/90 border-t border-b border-zinc-800/90">
-            {EDUCATION.map((item) => (
+          <ol className="mt-7 ml-1 border-l border-zinc-700">
+            {EDUCATION.slice(0, 2).map((item) => (
               <li
                 key={`${item.institution}-${item.period}`}
                 className="flex items-baseline justify-between gap-4 py-3.5"
@@ -401,7 +401,7 @@ export function ExperienceAndFocusSection({ onStartDraft }: ExperienceAndFocusPr
             {EXPERIENCES.map((exp) => (
               <li
                 key={exp.id}
-                className="grid grid-cols-1 gap-1.5 py-3.5 md:grid-cols-12 md:items-baseline md:gap-6"
+                className="relative grid grid-cols-1 gap-1.5 pb-7 pl-6 last:pb-0 before:absolute before:top-1.5 before:-left-[5px] before:size-[9px] before:rounded-full before:bg-red-500 before:ring-4 before:ring-[#090909] md:grid-cols-12 md:items-baseline md:gap-6"
               >
                 <div className="md:col-span-4">
                   <p className="tabular-nums text-xs font-medium text-[#EF4444]">{exp.period}</p>
@@ -454,7 +454,7 @@ export function ExperienceAndFocusSection({ onStartDraft }: ExperienceAndFocusPr
                 onClick={onStartDraft}
                 className="inline-flex min-h-[38px] cursor-pointer items-center justify-center rounded-sm bg-white px-4 py-2 text-xs font-semibold text-[#18181B] transition-colors hover:bg-zinc-200"
               >
-                Draft a message
+                Discuss a project
               </button>
             </div>
           </div>
