@@ -163,8 +163,8 @@ export const PROJECTS: ProjectItem[] = [
     category: 'AI & 3D',
     status: 'Live web app',
     role: 'Web & App Integrator',
-    domain: 'web-danakm564.vercel.app/office',
-    liveUrl: 'https://web-danakm564.vercel.app/office',
+    domain: 'virtualoffice.cure.my.id/office',
+    liveUrl: 'https://virtualoffice.cure.my.id/office',
     previewUrl: '/assets/projects/virtual-office.jpg',
     previewAlt: 'Virtual Office 3D AI Workforce Ecosystem workspace view',
     summary:
@@ -185,8 +185,8 @@ export const PROJECTS: ProjectItem[] = [
     category: 'Web App',
     status: 'Live web app',
     role: 'Web & App Integrator',
-    domain: 'mylife-eosin-kappa.vercel.app',
-    liveUrl: 'https://mylife-eosin-kappa.vercel.app/',
+    domain: 'mylife.cure.my.id',
+    liveUrl: 'https://mylife.cure.my.id/',
     previewUrl: '/assets/projects/myself.png',
     previewAlt: 'myself personal planning dashboard with daily progress bar, journal, focus timer, and monthly calendar',
     summary:
@@ -207,8 +207,8 @@ export const PROJECTS: ProjectItem[] = [
     category: 'Agri-Tech',
     status: 'Live web app',
     role: 'Agri-Tech & Web Integrator',
-    domain: 'smartfarm-sable-six.vercel.app',
-    liveUrl: 'https://smartfarm-sable-six.vercel.app/',
+    domain: 'www.keismartfarm.my.id',
+    liveUrl: 'https://www.keismartfarm.my.id/',
     previewUrl: '/assets/projects/smartfarm.jpg',
     previewAlt: 'KeiSmartFarm smart agriculture IoT dashboard sign-in and platform overview',
     summary:
