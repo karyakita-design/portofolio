@@ -3,7 +3,6 @@ import { ExternalLink, Quote } from 'lucide-react';
 import {
   EDUCATION,
   EXPERIENCES,
-  FOCUS_AREAS,
   PROFILE,
   PROJECTS,
   SKILL_GROUPS,
@@ -142,19 +141,25 @@ export function SelectedWorkSection({ onSelectProject, onReferenceProject }: Wor
             ))}
           </div>
         </div>
-        <div className="grid gap-x-12 lg:grid-cols-[5fr_6fr]">
+        <div className="grid gap-x-12 lg:grid-cols-[5fr_6fr] lg:items-start">
           {listed.map(project => {
             const selected = current.id === project.id;
             return (
-              <div key={project.id} className="border-t border-zinc-800 last:border-b lg:col-start-1">
+              <div key={project.id} className="min-w-0 self-stretch border-t border-zinc-800 lg:col-start-1">
                 <button type="button" aria-pressed={selected}
-                  onClick={() => setSelection(project)}
-                  className="group flex min-h-16 w-full cursor-pointer items-center gap-4 py-4 text-left text-zinc-400 hover:text-white aria-pressed:text-white">
+                  onClick={event => {
+                    const row = event.currentTarget;
+                    setSelection(project);
+                    if (!window.matchMedia('(min-width: 1024px)').matches) {
+                      requestAnimationFrame(() => row.scrollIntoView({block: 'start'}));
+                    }
+                  }}
+                  className="group flex scroll-mt-20 min-h-16 w-full cursor-pointer items-center gap-4 py-4 text-left text-zinc-400 hover:text-white aria-pressed:text-white">
                   <span className="font-mono text-xs group-aria-pressed:text-red-500">
                     {String(PROJECTS.indexOf(project) + 1).padStart(2, '0')}
                   </span>
-                  <span className="font-display flex-1 text-xl font-semibold sm:text-2xl">{project.title}</span>
-                  <span className="text-xs text-zinc-400">{project.category}</span>
+                  <span className="font-display min-w-0 flex-1 text-xl font-semibold sm:text-2xl">{project.title}</span>
+                  <span className="hidden text-xs text-zinc-400 sm:block">{project.category}</span>
                   <span aria-hidden="true" className="text-red-500">{selected ? '●' : '·'}</span>
                 </button>
                 {selected && (
@@ -165,7 +170,7 @@ export function SelectedWorkSection({ onSelectProject, onReferenceProject }: Wor
               </div>
             );
           })}
-          <article className="hidden lg:col-start-2 lg:row-start-1 lg:block" style={{gridRowEnd: 'span ' + listed.length}} aria-live="polite" aria-label={current.title}>
+          <article className="hidden min-w-0 lg:col-start-2 lg:row-start-1 lg:block" style={{gridRowEnd: 'span ' + listed.length}} aria-live="polite" aria-label={current.title}>
             <ProjectPanel key={current.id} project={current} onSelectProject={onSelectProject} onReferenceProject={onReferenceProject} />
           </article>
         </div>
@@ -396,10 +401,10 @@ export function ExperienceAndFocusSection({ onStartDraft }: ExperienceAndFocusPr
 
           <div className="mt-10 border-t border-white/20 pt-6">
             <h3 className="text-[11px] font-semibold tracking-[0.12em] text-red-100 uppercase">
-              Focus &amp; Interests
+              Services
             </h3>
             <p className="mt-3 text-xs leading-relaxed text-red-50/90 sm:text-sm">
-              {FOCUS_AREAS.join(' · ')}
+              Frontend and backend integration · API connections · Dashboard setup · Graphic design · Agri-tech collaboration
             </p>
 
             <div className="mt-6 flex flex-wrap items-center justify-between gap-4">

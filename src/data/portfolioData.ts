@@ -7,6 +7,7 @@ export type ProjectCategory =
   | 'Analytics';
 
 export type InquiryTopic =
+  | 'API Integration'
   | 'Website Integration'
   | 'App Integration'
   | 'Graphic Design'
@@ -349,6 +350,7 @@ export const FOCUS_AREAS = [
 ] as const;
 
 export const INQUIRY_TOPICS: readonly InquiryTopic[] = [
+  'API Integration',
   'Website Integration',
   'App Integration',
   'Graphic Design',

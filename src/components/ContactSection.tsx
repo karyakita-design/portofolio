@@ -171,6 +171,7 @@ export function ContactSection({
             <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
               <a id="project-chat" className="inline-flex min-h-11 items-center rounded-sm bg-red-600 px-5 font-semibold text-white hover:bg-red-700" href={chatUrl} target="_blank" rel="noopener noreferrer">Chat on WhatsApp ↗</a>
               <a className="py-3 underline underline-offset-4" href="https://github.com/danakm564-collab" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+              <a className="py-3 underline underline-offset-4" href="?cv" target="_blank" rel="noopener noreferrer">View CV ↗</a>
             </div>
             {referencedProject && <p className="mt-2 text-xs text-zinc-400">Your WhatsApp message will mention {referencedProject.title}.</p>}
 
@@ -201,7 +202,7 @@ export function ContactSection({
                       type="button"
                       onClick={() => handleCopy(item.value, item.label, item.key)}
                       aria-label={`Copy ${item.label}`}
-                      className="inline-flex min-h-[34px] shrink-0 cursor-pointer items-center gap-1.5 rounded-sm border border-zinc-800 px-2.5 py-1 text-xs font-medium text-zinc-300 transition-colors hover:border-zinc-600 hover:text-white"
+                      className="inline-flex min-h-10 shrink-0 cursor-pointer items-center gap-1.5 rounded-sm border border-zinc-800 px-2.5 py-1 text-xs font-medium text-zinc-300 transition-colors hover:border-zinc-600 hover:text-white"
                     >
                       {isCopied ? (
                         <>
